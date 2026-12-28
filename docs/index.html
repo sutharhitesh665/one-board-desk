@@ -23,7 +23,8 @@ header{padding-block:16px;display:flex;flex-wrap:wrap;gap:2px 32px;justify-conte
 #full{position:absolute;right:16px;bottom:60px;z-index:2;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#161615;font-size:15px;font-weight:500}
 #acts{max-width:none;font-size:15px;padding-top:16px}
 #stage.fs{position:fixed;inset:0;z-index:50;height:100dvh;min-height:0;max-height:none}
-#go{display:none}.phone #live{display:none}.phone #live.on{display:block}
+#go,#turn{display:none}#stage.tall{background:#f1f0ed}#stage.tall #live{left:50%;right:auto;translate:-50% 0;width:min(100%,62vh)}
+@media(orientation:landscape){.phone .fs #turn{display:block;position:absolute;left:20px;top:calc(16px + env(safe-area-inset-top));color:#161615;font-size:15px}}.phone #live{display:none}.phone #live.on{display:block}
 #msg{position:absolute;inset:auto 20px 50%;text-align:center;color:#161615}
 .phone #stage{height:min(100vw,62svh);min-height:320px;background:#f1f0ed url(phone.webp) center/contain no-repeat}
 .phone #go{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;min-height:50px;padding:0 28px;border-radius:99px;background:#161615;color:#fff;font-weight:500;text-decoration:none;white-space:nowrap}
@@ -34,7 +35,7 @@ header{padding-block:16px;display:flex;flex-wrap:wrap;gap:2px 32px;justify-conte
 </style>
 <header class="w"><h1>One board. One complete desk.</h1><p class="mut">Open design for a height-adjustable desk.</p></header>
 <main>
-<div id="stage"><div id="live" title="The desk in 3D"><a href="https://claude.ai/artifact/3LpeFkuakosAQ4hDSGyLZJ"><img src="desk.webp" alt="The walnut desk with its monitor platform and two drawers"><span>Open in 3D</span></a></div><a id="go" role="button" href="https://claude.ai/artifact/TtsSCkpQSiDRn8p1AuYrfW#tab-try-it">Explore in 3D</a><button id="full">Full screen</button></div>
+<div id="stage"><div id="live" title="The desk in 3D"><a href="https://claude.ai/artifact/3LpeFkuakosAQ4hDSGyLZJ"><img src="desk.webp" alt="The walnut desk with its monitor platform and two drawers"><span>Open in 3D</span></a></div><a id="go" role="button" href="https://claude.ai/artifact/TtsSCkpQSiDRn8p1AuYrfW#tab-try-it">Explore in 3D</a><span id="turn">Turn your phone upright for the best view</span><button id="full">Full screen</button></div>
 <p class="w mut" id="acts">Use the panels on the wall to set the height and colour. Switch to the room, or take the desk apart.</p>
 
 <style>
