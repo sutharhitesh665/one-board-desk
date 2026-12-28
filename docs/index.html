@@ -21,29 +21,25 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}:focus
 .cta{min-height:48px;padding:0 24px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:500}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<script>{const n=navigator;if(matchMedia("(pointer:coarse) and (hover:none)").matches||Math.min(screen.width,screen.height)<700)document.documentElement.classList.add("phone");if(!self.claude&&!/claude/.test(location.hostname))document.documentElement.classList.add("web")}</script>
+<script>{const n=navigator;if(matchMedia("(pointer:coarse) and (hover:none)").matches||Math.min(screen.width,screen.height)<700)document.documentElement.classList.add("phone");if(!self.claude&&!/claude/.test(location.hostname))document.documentElement.classList.add("web");const c=document.documentElement.classList;if(c.contains("phone")||c.contains("web"))c.add("hero")}</script>
 <style>
-#spin{display:none}.web #live,.web #full,.web #turn{display:none!important}.web #go{position:absolute;left:50%;bottom:20px;translate:-50% 0;z-index:2;display:flex;align-items:center;min-height:50px;padding:0 28px;border-radius:99px;background:#161615;color:#fff;font-weight:500;text-decoration:none;white-space:nowrap}
-.web #stage,.web.phone #stage{background:#f1f0ed;height:min(calc(100svh - 116px),66.7vw);min-height:0}.web.phone #stage{height:calc(66.7vw + 62px)}.web.phone #spin{height:66.7vw}.web.phone #go{bottom:6px}.web #spin{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:grab;touch-action:pan-y;outline-offset:-4px}.web #spin:active{cursor:grabbing}
 header{padding-block:16px;display:flex;flex-wrap:wrap;gap:2px 32px;justify-content:space-between;align-items:baseline}header h1{font-size:24px;letter-spacing:-.02em}header p{font-size:15px}
 #stage{position:relative;height:calc(100svh - 116px);min-height:440px;max-height:1000px;background:var(--bg)}
 #live{position:absolute;inset:0}#live a{position:absolute;inset:0;color:#161615}#live img{width:100%;height:100%;object-fit:cover;display:block}#live span{position:absolute;left:20px;bottom:20px;background:#fff;padding:10px 18px;border-radius:99px;font-weight:500}
 #full{position:absolute;right:16px;bottom:60px;z-index:2;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#161615;font-size:15px;font-weight:500}
 #acts{max-width:none;font-size:15px;padding-top:16px}
 #stage.fs{position:fixed;inset:0;z-index:50;height:100dvh;min-height:0;max-height:none}
-#go,#turn{display:none}#stage.tall{background:#f1f0ed}#stage.tall #live{left:50%;right:auto;translate:-50% 0;width:min(100%,62vh)}
-.phone #live{display:none}.phone #live.on{display:block}
+#stage.tall{background:#f1f0ed}#stage.tall #live{left:50%;right:auto;translate:-50% 0;width:min(100%,62vh)}
 #msg{position:absolute;inset:auto 20px 50%;text-align:center;color:#161615}
-.phone #stage{height:min(100vw,62svh);min-height:320px;background:#f1f0ed url(phone.webp) center/contain no-repeat}
-.phone #go{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;min-height:50px;padding:0 28px;border-radius:99px;background:#161615;color:#fff;font-weight:500;text-decoration:none;white-space:nowrap}
-.phone #full{display:none}
-.phone #stage.fs{height:100dvh;background:#f1f0ed}.phone .fs #go{display:none}
-.phone .fs #live{inset:calc(56px + env(safe-area-inset-top)) 0 env(safe-area-inset-bottom)}
-.phone .fs #full{display:block;top:calc(6px + env(safe-area-inset-top));right:12px;bottom:auto;background:#161615;color:#fff}
+.hero #live,.hero #full{display:none}.hero #stage{max-height:none;background:#eae1d1 url(web/hero-d.webp) center/cover no-repeat}
+.phone #stage{height:100vh;height:100svh;min-height:300px;background-image:url(web/hero-p.webp)}
+.phone body>header{position:absolute;inset:0 0 auto;z-index:2;pointer-events:none;color:#161615;display:block;padding-block:calc(22px + env(safe-area-inset-top)) 0}.phone body>header h1{font-size:32px;max-width:9em}.phone body>header p{color:#5a564e;margin-top:8px}
+@media(orientation:landscape) and (max-height:520px){.phone body>header{padding-block-start:14px}.phone body>header h1{font-size:22px;max-width:8em}.phone body>header p{display:none}}
 </style>
 <header class="w"><h1>One board. One complete desk.</h1><p class="mut">Open design for a height-adjustable desk.</p></header>
 <main>
-<div id="stage"><canvas id="spin" width="1000" height="667" tabindex="0" role="img" aria-label="Walnut desk. Drag, or use the left and right arrow keys, to turn it"></canvas><div id="live" title="The desk in 3D"><a href="https://claude.ai/artifact/3LpeFkuakosAQ4hDSGyLZJ"><img src="desk.webp" alt="The walnut desk with its monitor platform and two drawers"><span>Open in 3D</span></a></div><a id="go" role="button" href="https://claude.ai/artifact/TtsSCkpQSiDRn8p1AuYrfW#tab-try-it">Explore in 3D</a><button id="full">Full screen</button></div>
+<div id="stage"><div id="live" title="The desk in 3D"><a href="https://claude.ai/artifact/3LpeFkuakosAQ4hDSGyLZJ"><img src="desk.webp" alt="The walnut desk with its monitor platform and two drawers"><span>Open in 3D</span></a></div><button id="full">Full screen</button>
+<div id="hall" class="in" hidden><div id="h3"><p id="hm" role="status"></p></div><button id="hx" aria-expanded="false">All options</button><div id="hp"></div></div></div>
 <p class="w mut" id="acts">Switch between the hall and the room, change the height, or take the desk apart.</p>
 
 <style>
@@ -120,6 +116,7 @@ main>section{padding-block:52px}h2{font-size:27px}#acts{padding-top:12px}
 </style>
 <style>
 #hall{position:fixed;inset:0;z-index:60;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh;background:#e9e2d6;color:#161615}#hall[hidden]{display:none}
+#hall.in{position:absolute;z-index:1;height:100%;display:block;background:none}#hall.in[hidden]{display:none}.in #h3{position:absolute;inset:0}#h3 canvas{opacity:0;transition:opacity .4s}.on #h3 canvas{opacity:1}
 #h3{position:relative;overflow:hidden}#h3 canvas{position:absolute;inset:0;display:block;outline-offset:-4px;cursor:grab}#h3 canvas:active{cursor:grabbing}
 .tags{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s}.tags span{position:absolute;left:0;top:0;background:#161615;color:#fff;font-size:13px;line-height:1;padding:6px 10px;border-radius:99px;white-space:nowrap}
 #hx{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:2;min-height:44px;padding:0 18px;border-radius:99px;background:#161615;color:#fff;font-size:15px;font-weight:500}
@@ -130,9 +127,13 @@ main>section{padding-block:52px}h2{font-size:27px}#acts{padding-top:12px}
 @media(max-width:480px),(orientation:landscape) and (max-height:520px){.seg .cn{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.seg i{width:26px;height:26px}}
 @media(max-height:680px) and (orientation:portrait){#hp{gap:5px}.seg button{min-height:40px}}
 @media(min-width:900px){#hp{grid-template-columns:1fr 1fr;gap:10px 40px;padding:16px max(4vw,20px) 20px}}
-@media(orientation:landscape) and (max-height:520px){#hall{grid-template-rows:100%;grid-template-columns:minmax(0,1fr) 330px}#hp{align-content:center;grid-template-columns:none;gap:6px;overflow:auto}.seg button{min-height:40px}}
+@media(orientation:landscape) and (max-height:520px){#hall:not(.in){grid-template-rows:100%;grid-template-columns:minmax(0,1fr) 330px}#hall:not(.in) #hp{align-content:center;grid-template-columns:none;gap:6px;overflow:auto}.seg button{min-height:40px}}
+
+.in #hp{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50% 0;width:min(calc(100% - 24px),680px);display:grid;grid-template-columns:none;gap:6px;padding:6px;border-radius:20px;background:#fffffff0}
+.in #hp>div{display:none}.in #hp>.main{display:block}.in .k2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.in #hx{top:auto;right:max(12px,calc(50% - 340px));bottom:calc(136px + env(safe-area-inset-bottom));background:#fffffff0;color:#161615}
+@media(min-width:700px){.in #hp{grid-template-columns:3fr 4fr}.in #hx{bottom:calc(84px + env(safe-area-inset-bottom))}}
 </style>
-<div id="hall" role="dialog" aria-modal="true" aria-label="The desk in 3D" hidden><div id="h3"><p id="hm" role="status"></p><button id="hx">Close</button></div><div id="hp"></div></div>
 <footer class="w"><div><p class="mut" style="font-size:15px;margin-bottom:6px">Designed by</p><b>Hitesh Suthar</b><nav id="links"></nav></div><p class="mut" style="font-size:15px;max-width:44ch">A reference design. Go through it with your carpenter before building. If you build one, share what you learned.<br><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use it, change it, sell it. Just credit Hitesh Suthar.<br><a href="CREDITS.txt">3D model credits</a></p></footer>
 <script src="page.js"></script>
 <script type="module" src="live.js"></script>

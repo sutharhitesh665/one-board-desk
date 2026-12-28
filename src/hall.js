@@ -9,7 +9,7 @@ export function open(root,S,opts){
  const low=opts.phone,st={place:'hall',h:0,open:false,size:S.size,col:S.col};
  const R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.02;
  R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
- const cv=R.domElement;cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','The desk in a hall. Drag to look around, pinch or scroll to zoom.');root.append(cv);
+ const cv=R.domElement;cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','The desk in a hall. Drag to look around, pinch to zoom.');root.append(cv);
  const sc=new T.Scene();sc.background=new T.Color('#e9e2d6');const cam=new T.PerspectiveCamera(32,1,.1,40);
  sc.add(new T.HemisphereLight('#fff3e2','#a88a6c',.95));
  const sun=new T.DirectionalLight('#ffe9c8',2.1);sun.position.set(2.4,3.6,3.2);sun.target.position.set(0,.5,-.1);sun.castShadow=true;const q=low?1024:2048;sun.shadow.mapSize.set(q,q);Object.assign(sun.shadow.camera,{left:-2.4,right:2.4,top:2.3,bottom:-1.8,near:.5,far:9});sun.shadow.bias=-.0004;sun.shadow.normalBias=.012;sun.shadow.radius=5;sc.add(sun,sun.target);
@@ -40,7 +40,7 @@ export function open(root,S,opts){
  const floorM=M('#fff',{map:boards,roughness:.7});
  const places={};
  const WZ=()=>-(DEP[st.size]/2+60)/1000;
- function makePlace(n){const g=new T.Group(),hall=n==='hall',x0=hall?-1.75:-1.5,x1=hall?2.35:1.5,d=hall?5:3.6,wc=M(hall?'#d9c7ab':'#c3c6b6',{roughness:1}),tr=M('#f6f2ea'),h=2.7;
+ function makePlace(n){const g=new T.Group(),hall=n==='hall',x0=-5,x1=hall?2.35:1.5,d=9,wc=M(hall?'#d9c7ab':'#c3c6b6',{roughness:1}),tr=M('#f6f2ea'),h=6;
   plane(g,x1-x0,h,wc,(x0+x1)/2,h/2,0);plane(g,d,h,wc,x0,h/2,d/2,Math.PI/2);plane(g,d,h,wc,x1,h/2,d/2,-Math.PI/2);
   const f=plane(g,x1-x0,d,floorM,(x0+x1)/2,0,d/2,0,-Math.PI/2);f.position.y=.0005;B(g,x1-x0,.09,.015,tr,(x0+x1)/2,.045,.008);
   const win=(z)=>{const w=new T.Group();B(w,.06,1.5,1.5,tr,0,0,0);const gl=new T.Mesh(new T.PlaneGeometry(1.36,1.36),new T.MeshBasicMaterial({color:'#cfe3ee'}));gl.rotation.y=-Math.PI/2;gl.position.x=-.032;w.add(gl);B(w,.07,1.4,.04,tr,-.02,0,0);w.position.set(x1-.02,1.6,z);g.add(w);g.win=w;g.x1=x1};
@@ -84,7 +84,7 @@ export function open(root,S,opts){
  function paint(){skin.map=st.col?null:wal;skin.color.set(COL[st.col]);skin.needsUpdate=true;pad.color.set(ACC[st.col][0]);cup.color.set(ACC[st.col][1])}
  // person and chair
  const man=new T.Group(),bo={},rest={},V3=(x,y,z)=>new T.Vector3(x,y,z),UP=V3(0,1,0);sc.add(man);let rig=null,hipY=0;
- later('man',async o=>{const[b,h,e]=await Promise.all([pic('man_body',true),pic('man_head',true),pic('man_opacity',true)]);const bm=M('#fff',{map:b,roughness:.85}),hm=M('#fff',{map:h,roughness:.7}),em=M('#fff',{map:e,alphaTest:.4,alphaToCoverage:true,side:T.DoubleSide,roughness:.8});
+ const manIn=later('man',async o=>{const[b,h,e]=await Promise.all([pic('man_body',true),pic('man_head',true),pic('man_opacity',true)]);const bm=M('#fff',{map:b,roughness:.85}),hm=M('#fff',{map:h,roughness:.7}),em=M('#fff',{map:e,alphaTest:.4,alphaToCoverage:true,side:T.DoubleSide,roughness:.8});
   dress(o,n=>/head/.test(n)?hm:/opac/.test(n)?em:bm);o.traverse(m=>{m.frustumCulled=false;if(m.isBone||/^Bip01/.test(m.name))bo[m.name.replace('Bip01_','')]=m});
   const w=new T.Group();w.rotation.y=Math.PI;w.scale.setScalar(.0097);w.add(o);man.add(w);const p=man.position.clone();man.position.set(0,0,0);man.updateMatrixWorld(true);for(const n in bo)rest[n]={q:bo[n].getWorldQuaternion(new T.Quaternion()),p:bo[n].getWorldPosition(V3())};man.position.copy(p);hipY=rest.Bip01.p.y;rig=w;pose()});
  // aim every bone from the pose it was drawn in; positions are in the person's own space
@@ -105,7 +105,7 @@ export function open(root,S,opts){
   const f=DEP[st.size]/2000,on=st.place!=='apart';man.visible=chair.visible=on;const k=v.up;man.position.set(0,0,f+.33-.05*k);if(on)setMan(k,.8+v.lift/1000,-.4+.05*k);chair.position.set(.8*k,0,f+.36+.5*k);chair.rotation.y=.5*k;R.shadowMap.needsUpdate=true}
  // camera
  const c={a:-.62,e:.16,d:4,ty:.86,tx:.05},cg={...c};let box=[1,1];
- function frame0(now){const asp=box[0]/box[1],ap=st.place==='apart',w=LEN[st.size]/1000+(ap?1:.75),tall=ap?1.9:2.15,vt=2*Math.tan(cam.fov*Math.PI/360);cg.d=Math.min(st.place==='room'?7:8,Math.max(w/(vt*asp),tall/vt)+.35);cg.ty=ap?.86:.9;if(now)Object.assign(c,cg)}
+ function frame0(now){const asp=box[0]/box[1],ap=st.place==='apart',[pt0,pb]=opts.pad(),k=box[1]/Math.max(120,box[1]-pt0-pb),w=LEN[st.size]/1000+(ap?1:pt0+pb&&asp<1?.45:.75),tall=(ap?1.9:2.15)*k,vt=2*Math.tan(cam.fov*Math.PI/360);cg.d=Math.min(9,Math.max(w/(vt*asp),tall/vt)+.35);cg.ty=ap?.86:.9;if(now)Object.assign(c,cg)}
  function place(){const x=Math.sin(c.a)*Math.cos(c.e)*c.d+c.tx,y=Math.max(.15,c.ty+Math.sin(c.e)*c.d),z=Math.cos(c.a)*Math.cos(c.e)*c.d;cam.position.set(x,y,z);cam.lookAt(c.tx,c.ty,0);for(const k in places){const g=places[k];if(g.win)g.win.visible=x<g.x1-.05}cam.updateMatrixWorld()}
  let raf=0,last=0,alive=true;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  function tick(t){raf=0;if(!alive)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;let mv=false,ps=false;
@@ -115,17 +115,17 @@ export function open(root,S,opts){
  function dirty(){if(!raf&&alive){if(!last||performance.now()-last>100)last=performance.now();raf=requestAnimationFrame(tick)}}
  const tagBox=document.createElement('div');tagBox.className='tags';root.append(tagBox);labels=NAMES.map(([n,t])=>{const e=document.createElement('span');e.textContent=t;tagBox.append(e);return{n,e}});
  function tags(){const on=st.place==='apart'&&v.ex>.95;tagBox.style.opacity=on?1:0;if(!on)return;const used=[];for(const l of labels){const p=parts.find(p=>p.n===l.n);if(!p)continue;const b=new T.Box3().setFromObject(p.o),q=b.getCenter(new T.Vector3());if(l.n==='top')q.x-=.4;if(l.n==='riser.board')q.x+=.2;if(l.n==='foot_l')q.y=.3;q.project(cam);let x=(q.x+1)/2*box[0],y=(1-q.y)/2*box[1];x=Math.max(56,Math.min(box[0]-56,x));for(const u of used)if(Math.abs(u[1]-y)<28&&Math.abs(u[0]-x)<110)y=u[1]+28;used.push([x,y]);l.e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`}}
- function size(){const r=root.getBoundingClientRect();if(!r.width||!r.height)return;box=[r.width,r.height];R.setPixelRatio(Math.min(devicePixelRatio||1,low?1.75:2));R.setSize(r.width,r.height);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();frame0();dirty()}
+ function size(){const r=root.getBoundingClientRect();if(!r.width||!r.height)return;box=[r.width,r.height];R.setPixelRatio(Math.min(devicePixelRatio||1,low?1.75:2));R.setSize(r.width,r.height);cam.aspect=r.width/r.height;{const[a,b]=opts.pad();if(a||b)cam.setViewOffset(r.width,r.height,0,(b-a)/2,r.width,r.height);else cam.clearViewOffset()}cam.updateProjectionMatrix();frame0();dirty()}
  const ro=new ResizeObserver(size);ro.observe(root);
  // touch: one finger turns, two fingers zoom
- const pt=new Map();let pin=0;cv.style.touchAction='none';
+ const pt=new Map();let pin=0;let wideOn=false;cv.style.touchAction='pan-y';
  cv.addEventListener('pointerdown',e=>{pt.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);pin=0});
- cv.addEventListener('pointermove',e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1){cg.a=Math.max(-1.25,Math.min(1.1,cg.a-dx*.0055));cg.e=Math.max(-.02,Math.min(.95,cg.e+dy*.004))}else{const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pin)zoom(pin/d);pin=d}dirty()});
+ cv.addEventListener('pointermove',e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1){cg.a=Math.max(-1.25,Math.min(1.1,cg.a-dx*.0055));if(wideOn||e.pointerType==='mouse')cg.e=Math.max(-.02,Math.min(.95,cg.e+dy*.004))}else{const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pin)zoom(pin/d);pin=d}dirty()});
  const up=e=>{pt.delete(e.pointerId);pin=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
- const zoom=k=>{cg.d=Math.max(1.5,Math.min(8.5,cg.d*k));dirty()};cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))},{passive:false});
+ const zoom=k=>{cg.d=Math.max(1.5,Math.min(8.5,cg.d*k));dirty()};cv.addEventListener('wheel',e=>{if(!wideOn&&!e.ctrlKey)return;e.preventDefault();zoom(Math.exp(e.deltaY*.001))},{passive:false});
  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(k){e.preventDefault();cg.a=Math.max(-1.25,Math.min(1.1,cg.a+k[0]));cg.e=Math.max(-.02,Math.min(.95,cg.e+k[1]));dirty()}});
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();opts.lost&&opts.lost()});
  let was='';function go(){const n=st.place==='room'?'room':'hall';if(!places[n]){makePlace(n).position.z=WZ()}for(const k in places)places[k].visible=k===n;const ap=st.place==='apart';goal.ex=ap?1:0;goal.lift=ap?0:H[st.h][1];goal.dr=st.open&&!ap?1:0;goal.up=st.h&&!ap?1:0;if(ap)cg.e=.3;pose();if(was!==st.place){was=st.place;frame0()}dirty()}
- go();const ready=build().then(()=>{size();frame0(true);dirty()});
- return{ready,st,set(o){const s=o.size!==undefined&&o.size!==st.size,cc=o.col!==undefined&&o.col!==st.col;Object.assign(st,o);if(cc)paint();if(s)build().catch(()=>{});go()},stop(){alive=false;cancelAnimationFrame(raf);raf=0},wake(){alive=true;size();dirty()},v,info:()=>R.info.render}
+ go();const ready=Promise.all([build(),Promise.race([Promise.allSettled([manIn,plant()]),new Promise(k=>setTimeout(k,5000))])]).then(()=>{size();frame0(true);dirty()});
+ return{ready,st,set(o){const s=o.size!==undefined&&o.size!==st.size,cc=o.col!==undefined&&o.col!==st.col;Object.assign(st,o);if(cc)paint();if(s)build().catch(()=>{});go()},stop(){alive=false;cancelAnimationFrame(raf);raf=0},full(on){wideOn=on;cv.style.touchAction=on?'none':'pan-y';size()},wake(){alive=true;size();dirty()},v,info:()=>R.info.render}
 }

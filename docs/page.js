@@ -42,7 +42,7 @@ async function show(){const me=++job,to={u:S.size,c:S.col};try{
    while(k<1){await step(t=>{t0??=t;k=Math.min(1,(t-t0)/ms);if(me!==job)return;cv.drawImage(b,0,0);cv.globalAlpha=k;cv.drawImage(i,0,0,1200,800);cv.globalAlpha=1});if(me!==job)return}}
   cv.drawImage(i,0,0,1200,800);at=to;if(near)pic(`pk/s${to.c}.webp`).catch(()=>{})}catch(e){}}
 let near=false;new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){near=true;o.disconnect();pic(`pk/s${S.col}.webp`).catch(()=>{});COLS.forEach((_,c)=>pic(`pk/${S.size}${c}.webp`).catch(()=>{}))}},{rootMargin:'300px'}).observe($('desk'));
-function draw(){const z=SIZES[S.size],c=COLS[S.col];
+function draw(){if(hero){panel();push()}const z=SIZES[S.size],c=COLS[S.col];
  $('size').innerHTML=SIZES.map((s,i)=>`<button id="z${i}" aria-pressed="${i===S.size}">${s.l} × ${s.d}</button>`).join('');
  $('col').innerHTML=COLS.map((c,i)=>`<button id="c${i}" aria-pressed="${i===S.col}"><i style="background:${c[1]}"></i>${c[0]}</button>`).join('');
  SIZES.forEach((_,i)=>$('z'+i).onclick=()=>{S.size=i;draw();$('z'+i).focus()});
@@ -63,29 +63,24 @@ $('full').onclick=()=>open(!$('stage').classList.contains('fs'));
 // The hall: the same places and actions as the 3D editor, each on a button that is always in view. It loads only when opened.
 let hall,back;const HS={place:'hall',h:0,open:false};
 const ROWS=[['View','place',[['hall','Hall'],['room','Room'],['apart','Take apart']]],['Height','h',[[0,'75 cm'],[1,'90'],[2,'108'],[3,'123']]],['Size','size',SIZES.map((s,i)=>[i,String(s.l)])],['Colour','col',COLS.map((c,i)=>[i,c[0],c[1]])],['Drawers','open',[[false,'Closed'],[true,'Open']]]];
-const panel=()=>{const at=k=>k in HS?HS[k]:S[k];$('hp').innerHTML=ROWS.map(([t,k,o])=>`<div><span class="k2" id="k-${k}">${t}</span><div class="seg" role="group" aria-labelledby="k-${k}">${o.map(([v,n,c],i)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${at(k)===v}"${HS.place==='apart'&&(k==='h'||k==='open')?' disabled':''}>${c?`<i style="background:${c}"></i><span class="cn">${n}</span>`:n}</button>`).join('')}</div></div>`).join('')};
-$('hp').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.k,i=+b.dataset.i,v=ROWS.find(r=>r[1]===k)[2][i][0];if(k in HS)HS[k]=v;else{S[k]=v;draw()}panel();$('hp').querySelector(`[data-k=${k}][data-i="${i}"]`).focus({preventScroll:true});if(hall)hall.set({...HS,size:S.size,col:S.col})};
-const others=on=>document.querySelectorAll('header,main,footer').forEach(e=>e.inert=on);
-const shut=()=>{if($('hall').hidden)return;$('hall').hidden=true;document.documentElement.style.overflow='';others(false);if(hall)hall.stop();if(back)back.focus()};
-async function enter(e){e.preventDefault();back=e.currentTarget;$('hall').hidden=false;document.documentElement.style.overflow='hidden';others(true);panel();$('hx').focus();
- if(hall){hall.set({...HS,size:S.size,col:S.col});hall.wake();return}
- $('hm').textContent='Setting up the hall…';try{const m=await import('./hall.js');hall=m.open($('h3'),S,{phone,lost(){$('hm').textContent='The 3D view stopped. Close it and open it again.';hall=null;$('h3').querySelectorAll('canvas,.tags').forEach(x=>x.remove())}});await hall.ready;hall.set({...HS,size:S.size,col:S.col});$('hm').textContent='';if($('hall').hidden)hall.stop()}
- catch(x){hall=null;$('h3').querySelectorAll('canvas,.tags').forEach(x=>x.remove());$('hm').textContent='The 3D view could not start on this device. The pictures and files on the page still work.'}}
-$('go').onclick=enter;$('hx').onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+const panel=()=>{const at=k=>k in HS?HS[k]:S[k];$('hp').innerHTML=ROWS.map(([t,k,o])=>`<div${k==='place'||k==='h'?' class="main"':''}><span class="k2" id="k-${k}">${t}</span><div class="seg" role="group" aria-labelledby="k-${k}">${o.map(([v,n,c],i)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${at(k)===v}"${HS.place==='apart'&&(k==='h'||k==='open')?' disabled':''}>${c?`<i style="background:${c}"></i><span class="cn">${n}</span>`:n}</button>`).join('')}</div></div>`).join('')};
+$('hp').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.k,i=+b.dataset.i,v=ROWS.find(r=>r[1]===k)[2][i][0];if(k in HS)HS[k]=v;else S[k]=v;draw();$('hp').querySelector(`[data-k=${k}][data-i="${i}"]`).focus({preventScroll:true});begin()};
+const hero=document.documentElement.classList.contains('hero'),box=$('hall');
+const push=()=>hall&&hall.set({...HS,size:S.size,col:S.col});
+// The hero shows the hall itself. "All options" grows the same view to the whole screen.
+const wide=on=>{if(box.classList.contains('in')===!on)return;box.classList.toggle('in',!on);if(on){box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','The desk in 3D')}else['role','aria-modal','aria-label'].forEach(a=>box.removeAttribute(a));document.documentElement.style.overflow=on?'hidden':'';rest().forEach(e=>e.inert=on);$('hx').textContent=on?'Close':'All options';$('hx').setAttribute('aria-expanded',on);$('hx').focus({preventScroll:true});if(hall)hall.full(on)};
+let going;const begin=()=>going||=(async()=>{const clear=()=>{hall=null;box.classList.remove('on');$('h3').querySelectorAll('canvas,.tags').forEach(x=>x.remove())};
+ try{const m=await import('./hall.js');hall=m.open($('h3'),S,{phone,pad:()=>box.classList.contains('in')?[phone&&innerHeight>520?120:8,innerWidth<700?172:76]:[0,0],lost(){clear();going=null;$('hm').textContent='The 3D view stopped. Pick any option to start it again.'}});await hall.ready;push();hall.full(!box.classList.contains('in'));$('hm').textContent='';box.classList.add('on');if(!seen)hall.stop()}
+ catch(x){clear();$('hm').textContent='The 3D view could not start on this device. The pictures and files on the page still work.'}})();
+let seen=true;
+if(hero){box.hidden=false;panel();$('hx').onclick=()=>{begin();wide(box.classList.contains('in'))};addEventListener('keydown',e=>{if(e.key==='Escape')wide(false)});
+ $('acts').textContent='Swipe or drag sideways to look around. All options has size, colour and drawers.';
+ new IntersectionObserver(e=>{const now=e[e.length-1].isIntersecting;if(now===seen)return;seen=now;if(hall)seen?hall.wake():hall.stop()}).observe($('stage'));
+ // Data saver and very small memory: show the picture, and start on the first tap
+ const n=navigator,wait=(n.connection&&n.connection.saveData)||(n.deviceMemory&&n.deviceMemory<=2);if(wait)$('hm').textContent='Pick an option below to start the 3D view.';else if(document.readyState==='complete')begin();else addEventListener('load',begin)}
 let wasUp=innerWidth<=700;addEventListener('resize',()=>{const u=innerWidth<=700;if(u!==wasUp){wasUp=u;draw()}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)fs(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('stage').classList.contains('fs')){fs(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$(phone?'go':'full').focus()}});
-// Outside Claude the live 3D view cannot run, so the page shows a desk to turn: 72 pictures, one every 5 degrees
-if(document.documentElement.classList.contains('web')){const c=$('spin'),x=c.getContext('2d'),T=[];let a=0,v=0,down=null,raf=0,at72=-1;
- $('acts').textContent='Drag the desk to turn it, or explore it in a hall: set the height, open the drawers, take it apart.';
- const paint=()=>{const n=((Math.round(a)%72)+72)%72,t=T[n/9|0];if(t&&n!==at72)x.drawImage(t,n%3*1000,(n%9/3|0)*667,1000,667,0,0,1000,667),at72=n};
- const run=()=>{raf=0;if(!down&&Math.abs(v)>.02){a+=v;v*=.93;raf=requestAnimationFrame(run)}paint()},go=()=>raf||=requestAnimationFrame(run);
- const load=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{T[k]=i;ok()};i.onerror=no;i.src=`web/t${k}.webp`});
- load(0).then(()=>{paint();return Promise.all([1,7,2,6,3,5,4].map(load))}).then(()=>{if(!down&&!calm){v=.5;go()}}).catch(()=>{});
- c.onpointerdown=e=>{down={x:e.clientX,t:e.timeStamp};v=0;c.setPointerCapture(e.pointerId)};
- c.onpointermove=e=>{if(!down)return;const d=-(e.clientX-down.x)*60/c.clientWidth;a+=d;v=d;down.x=e.clientX;down.t=e.timeStamp;go()};
- c.onpointerup=c.onpointercancel=e=>{if(!down)return;if(calm||e.timeStamp-down.t>80)v=0;down=null;go()};
- c.onkeydown=e=>{const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(d){e.preventDefault();a=Math.round(a+d);v=0;go()}}}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('stage').classList.contains('fs')){fs(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('full').focus()}});
 const hot=self.claude&&self.claude.hot,start=s=>{if(s&&s.size!==undefined){S.size=s.size;S.col=s.col}draw()};
 if(hot&&hot.snapshot)hot.snapshot(()=>({size:S.size,col:S.col}));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
