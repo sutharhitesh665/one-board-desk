@@ -48,7 +48,7 @@ function draw(){if(hero){panel();push()}const z=SIZES[S.size],c=COLS[S.col];
  SIZES.forEach((_,i)=>$('z'+i).onclick=()=>{S.size=i;draw();$('z'+i).focus()});
  COLS.forEach((_,i)=>$('c'+i).onclick=()=>{S.col=i;draw();$('c'+i).focus()});
  const two=S.size>1;$('cap1').textContent=`${z.l} × ${z.d} mm, ${c[0].toLowerCase()}`;$('cap2').textContent=two?'Two 27 inch screens':'One 27 inch screen';
- const W=[1080,1380,1480,1680][S.size],e=(W-1080)/2;$('fl').style.transform=`translateX(${-e}px)`;$('fg').style.transform=`translateX(${e}px)`;$('fw').textContent=`Frame set to ${W} mm wide.`;$('desk').setAttribute('aria-label',`${c[0]} desk, ${z.l} × ${z.d} mm, with ${two?'two 27 inch screens':'one 27 inch screen'}`);show();
+ const W=[1160,1380,1480,1680][S.size],e=(W-1080)/2;$('fl').style.transform=`translateX(${-e}px)`;$('fg').style.transform=`translateX(${e}px)`;$('fw').textContent=`Frame set to ${W} mm wide.`;$('desk').setAttribute('aria-label',`${c[0]} desk, ${z.l} × ${z.d} mm, with ${two?'two 27 inch screens':'one 27 inch screen'}`);show();
  const up=innerWidth<=700,box=up?([n,x,y,w,h])=>[n,1220-y-h,x,h,w]:r=>r; // on phones the sheet stands on its end, so the numbers stay readable
  $('sheet').setAttribute('viewBox',up?'0 0 1220 2440':'0 0 2440 1220');
  $('sheet').innerHTML=`<rect class="s" x="2" y="2" width="${up?1216:2436}" height="${up?2436:1216}"/>`+CUTS[S.size].map(box).map(([n,x,y,w,h])=>`<g><title>${n} ${NAMES[n]}</title><rect class="${n===1?'m':'p'}" x="${x}" y="${y}" width="${w}" height="${h}"/><text class="${n===1?'n':''}" x="${x+w/2}" y="${y+h/2+(up?17:13)}">${n===1?'1 Desktop':n===2&&!up?'2 Platform':n}</text></g>`).join('');

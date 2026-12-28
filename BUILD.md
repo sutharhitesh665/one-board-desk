@@ -69,7 +69,7 @@ If any answer is no, or not clear, choose another frame.
 
 ### Measure the delivered frame
 
-It must stretch to **1080 / 1380 / 1480 / 1680 mm** over its side brackets. Many here stretch from about 1,050 to 1,700 mm or more.  
+It must stretch to **1160 / 1380 / 1480 / 1680 mm** over its side brackets. Many here stretch from about 1,050 to 1,700 mm or more.  
 Its side brackets must be shorter than **580 / 680 / 730 / 730 mm**.  
 Do not cut drawer cases, drawers or slides until you have measured the delivered frame.  
 Its front rail must sit at least 10 mm behind the drawer cases, which end **241 / 303 / 303 / 303 mm** from the desk's front edge.  
@@ -316,7 +316,7 @@ Pilot 3 mm, only 10 mm deep. Drive eight 4 × 30 mm screws in each, by hand at t
 
 ### 11. Assemble and fix the metal frame
 
-Build it by its own manual, **1080 / 1380 / 1480 / 1680 mm** wide over the side brackets.  
+Build it by its own manual, **1160 / 1380 / 1480 / 1680 mm** wide over the side brackets.  
 Centre it left to right, **20 / 45 / 40 / 40 mm** behind the desk's middle.  
 Pack the gap between both rails and the desk top with six hard pads, spread evenly. Without them the middle can sag.  
 Pilot 3.5 mm, only 12 mm deep. Drive eight 5 × 20 mm screws with washers.  

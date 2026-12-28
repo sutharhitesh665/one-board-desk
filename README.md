@@ -27,7 +27,7 @@ Numbers 1 to 11 are cut from the board, 28 pieces in all. A is the lift frame, B
 
 ## Build it
 
-1. Choose a frame that slides out to your width (1080, 1380, 1480 or 1680 mm), carries 100 kg or more, has feet at least 600 mm long, stops when it hits something, and has buttons that lock.
+1. Choose a frame that slides out to your width (1160, 1380, 1480 or 1680 mm), carries 100 kg or more, has feet at least 600 mm long, stops when it hits something, and has buttons that lock.
 2. Measure the frame when it arrives, then cut the board.
 3. Follow [BUILD.md](BUILD.md) for the shopping list, tools and all 25 steps.
 
