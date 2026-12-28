@@ -1,7 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>One-board desk</title>
-<meta name="claude:search" content="Open design project page for a height-adjustable desk whose top, drawers and monitor platform are all cut from one 8 by 4 foot plywood sheet. A large live 3D room shows the desk, with a full-screen view. Visitors pick a size and colour, see the cutting layout, see build costs and copy a spec for a carpenter. Also a DIY standing desk plan.">
+<meta name="description" content="An open design for a height-adjustable desk with two drawers and a monitor platform, all cut from one sheet of plywood. Free drawings, cut lists and 3D files.">
+<link rel="canonical" href="https://betterdesk.pages.dev/">
+<meta property="og:type" content="website"><meta property="og:title" content="One board. One complete desk.">
+<meta property="og:description" content="Open design for a height-adjustable desk, cut from one sheet of plywood.">
+<meta property="og:url" content="https://betterdesk.pages.dev/"><meta property="og:image" content="https://betterdesk.pages.dev/web/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 9h26v4H3zM6 13h4v13H6zm16 0h4v13h-4z' fill='%2375503a'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121211);--ink:light-dark(#161615,#f3f2ef);--mut:light-dark(#6b6a66,#a5a39d);--line:light-dark(#e4e3df,#30302d);--soft:light-dark(#ecebe8,#1d1d1b)}
@@ -15,8 +21,10 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}:focus
 .cta{min-height:48px;padding:0 24px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:500}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<script>{const n=navigator;if(matchMedia("(pointer:coarse) and (hover:none)").matches||Math.min(screen.width,screen.height)<700)document.documentElement.classList.add("phone")}</script>
+<script>{const n=navigator;if(matchMedia("(pointer:coarse) and (hover:none)").matches||Math.min(screen.width,screen.height)<700)document.documentElement.classList.add("phone");if(!self.claude&&!/claude/.test(location.hostname))document.documentElement.classList.add("web")}</script>
 <style>
+#spin{display:none}.web #live,.web #go,.web #full,.web #turn{display:none!important}
+.web #stage,.web.phone #stage{background:#f1f0ed;height:min(calc(100svh - 116px),66.7vw);min-height:0}.web #spin{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:grab;touch-action:pan-y;outline-offset:-4px}.web #spin:active{cursor:grabbing}
 header{padding-block:16px;display:flex;flex-wrap:wrap;gap:2px 32px;justify-content:space-between;align-items:baseline}header h1{font-size:24px;letter-spacing:-.02em}header p{font-size:15px}
 #stage{position:relative;height:calc(100svh - 116px);min-height:440px;max-height:1000px;background:var(--bg)}
 #live{position:absolute;inset:0}#live a{position:absolute;inset:0;color:#161615}#live img{width:100%;height:100%;object-fit:cover;display:block}#live span{position:absolute;left:20px;bottom:20px;background:#fff;padding:10px 18px;border-radius:99px;font-weight:500}
@@ -35,21 +43,23 @@ header{padding-block:16px;display:flex;flex-wrap:wrap;gap:2px 32px;justify-conte
 </style>
 <header class="w"><h1>One board. One complete desk.</h1><p class="mut">Open design for a height-adjustable desk.</p></header>
 <main>
-<div id="stage"><div id="live" title="The desk in 3D"><a href="https://claude.ai/artifact/3LpeFkuakosAQ4hDSGyLZJ"><img src="desk.webp" alt="The walnut desk with its monitor platform and two drawers"><span>Open in 3D</span></a></div><a id="go" role="button" href="https://claude.ai/artifact/TtsSCkpQSiDRn8p1AuYrfW#tab-try-it">Explore in 3D</a><span id="turn">Turn your phone upright for the best view</span><button id="full">Full screen</button></div>
+<div id="stage"><canvas id="spin" width="1000" height="667" tabindex="0" role="img" aria-label="Walnut desk. Drag, or use the left and right arrow keys, to turn it"></canvas><div id="live" title="The desk in 3D"><a href="https://claude.ai/artifact/3LpeFkuakosAQ4hDSGyLZJ"><img src="desk.webp" alt="The walnut desk with its monitor platform and two drawers"><span>Open in 3D</span></a></div><a id="go" role="button" href="https://claude.ai/artifact/TtsSCkpQSiDRn8p1AuYrfW#tab-try-it">Explore in 3D</a><span id="turn">Turn your phone upright for the best view</span><button id="full">Full screen</button></div>
 <p class="w mut" id="acts">Use the panels on the wall to set the height and colour. Switch to the room, or take the desk apart.</p>
 
 <style>
-#pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+#pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(32px,5vw,72px);align-items:center}
 #pick .l{display:grid;gap:36px}.k{font-size:15px;color:var(--mut);margin-bottom:12px}
 .opt{display:flex;flex-wrap:wrap;gap:8px}.opt button{min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:99px;display:flex;align-items:center;gap:10px}.opt button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.opt i{width:18px;height:18px;border-radius:50%;border:1px solid #0002;margin-left:-4px}
-#fim{width:100%;height:auto;display:block;border-radius:4px}
+#show{margin:0}#desk{width:100%;height:auto;display:block;border-radius:4px;background:#f1f0ed}#show figcaption{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;padding-top:12px;font-size:15px}#show b{font-weight:500}#fr{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px;align-items:center;margin-top:20px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}#fr svg{width:100%;height:auto;display:block;fill:var(--ink)}#fr .in{fill:var(--mut)}#fr g{transition:transform .65s cubic-bezier(.65,0,.35,1)}#fr b{display:block;color:var(--ink)}
 @media(max-width:760px){#pick{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="pick" class="w"><div class="l"><h2>Make it yours</h2>
 <div><div class="k">Size, mm</div><div class="opt" id="size" role="group" aria-label="Size"></div></div>
 <div><div class="k">Colour</div><div class="opt" id="col" role="group" aria-label="Colour"></div></div>
-<div><button class="cta" id="copy">Copy the spec</button><p id="said" class="mut" role="status" style="font-size:15px;margin-top:12px;white-space:pre-line">Everything below follows your choice. The 3D view shows 1500 × 700.</p></div></div>
-<img id="fim" src="fin0.webp" width="860" height="600" alt=""></section>
+<div><button class="cta" id="copy">Copy for your carpenter</button><p id="said" class="mut" role="status" style="font-size:15px;margin-top:12px;white-space:pre-line">Your choice also sets the cutting layout and downloads below.</p></div></div>
+<figure id="show"><canvas id="desk" width="1200" height="800" role="img" aria-label="Walnut desk, 1500 × 700 mm, with one 27 inch screen"></canvas><figcaption><b id="cap1"></b><span id="cap2" class="mut"></span></figcaption>
+<div id="fr"><svg viewBox="0 0 1900 330" role="img" aria-label="Front view of the steel frame, with side parts sliding on an inner rail"><rect class="in" x="450" y="42" width="1000" height="26"/><g id="fl"><path d="M410 30h470v50H410zM440 80h84v210h-84zM402 290h160v22H402z"/></g><g id="fg"><path d="M1020 30h470v50h-470zM1376 80h84v210h-84zM1338 290h160v22h-160z"/></g></svg>
+<p class="mut"><b id="fw"></b> The side parts slide on an inner rail. You set the width once, when you assemble it.</p></div></figure></section>
 
 <style>
 #sheet{width:100%;height:auto;display:block;margin-block:clamp(28px,4vw,48px) 16px}#sheet .s{fill:var(--soft)}#sheet .p{fill:var(--bg);stroke:var(--ink);stroke-width:3}#sheet .m{fill:var(--ink)}#sheet text{font:500 36px "Instrument Sans",sans-serif;text-anchor:middle;fill:var(--ink)}#sheet .n{fill:var(--bg)}
@@ -76,8 +86,8 @@ dl{margin:0;border-top:1px solid var(--line)}dl div{display:flex;justify-content
 @media(max-width:760px){#cost{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="cost" class="w"><h2>What it costs to build</h2><div><dl>
-<div><dt>Steel frame, dual motor</dt><dd>₹15,900 to 24,500</dd></div><div><dt>Plywood and laminate</dt><dd>₹3,000 to 6,000</dd></div><div><dt>Hardware and carpenter</dt><dd>₹5,000 to 8,000</dd></div><div class="t"><dt>Total</dt><dd>₹23,900 to 38,500</dd></div></dl>
-<p class="mut" style="font-size:15px;margin-top:16px">Rough figures for the 1500 mm desk. Frame, board and laminate come from Indian listings in December 2026. Hardware and labour are a guess.</p></div></section>
+<div><dt>Steel frame, dual motor<small><a href="https://ergologic.in/product/dual-motor-electric-height-adjustable-desk-frame-inclusive-gst-free-shipping-three-stage-el002-swr-p/" target="_blank" rel="noopener">Ergologic</a>, slides from 1075 to 1800 mm</small></dt><dd>₹24,205 to 27,810</dd></div><div><dt>Plywood, one 18 mm BWR sheet<small>Local to branded: <a href="https://www.plyprice.com/blog/18mm-bwr-plywood-price-india" target="_blank" rel="noopener">PlyPrice</a></small></dt><dd>₹1,440 to 5,120</dd></div><div><dt>Laminate, one coloured and one backing sheet<small><a href="https://www.indiamart.com/proddetail/ivory-matte-1mm-laminate-sheet-2852932159091.html" target="_blank" rel="noopener">Siliguri</a>, <a href="https://www.indiamart.com/proddetail/laminate-sheets-27472643812.html" target="_blank" rel="noopener">Pune</a></small></dt><dd>₹1,500 to 2,100</dd></div><div><dt>Drawer slides, two pairs<small><a href="https://home-run.co/pages/price-list/telescopic-channel" target="_blank" rel="noopener">Ebco</a>, <a href="https://www.indiamart.com/decomart/telescopic-drawer-channels.html" target="_blank" rel="noopener">Hettich</a></small></dt><dd>₹370 to 610</dd></div><div><dt>Adhesive, edge band and cable tray<small><a href="https://www.flipkart.com/fevicol-sr-998-multipurpose-adhesive/p/itm2db2ee177819a" target="_blank" rel="noopener">Adhesive</a>, <a href="https://m.indiamart.com/impcat/e3-tape.html" target="_blank" rel="noopener">edge band</a>, <a href="https://m.indiamart.com/impcat/cable-management-system.html" target="_blank" rel="noopener">tray</a></small></dt><dd>₹1,370 to 3,200</dd></div><div><dt>Carpenter, 3 to 4 days<small><a href="https://interiorcalculator.com/calculators/interior-labour-rate-calculator" target="_blank" rel="noopener">₹900 to 1,400 a day</a></small></dt><dd>₹2,700 to 5,600</dd></div><div class="t"><dt>Total</dt><dd>₹31,600 to 44,400</dd></div></dl>
+<p class="mut" style="font-size:15px;margin-top:16px">Listed prices, checked 28 December 2026. Tax and delivery vary by seller. The number of carpenter days is our estimate. Screws, wood glue, sealer, power strip and cables are extra.</p></div></section>
 
 <style>
 #how{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px clamp(32px,6vw,96px)}#how ol{margin:0;padding:0;list-style:none}#how li{padding:0 0 22px}#how li+li{border-top:1px solid var(--line);padding-top:22px}#how li b{display:block;font-weight:500;font-size:21px;letter-spacing:-.01em}
@@ -85,7 +95,7 @@ dl{margin:0;border-top:1px solid var(--line)}dl div{display:flex;justify-content
 @media(max-width:760px){#how{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="how" class="w"><h2>How to build it</h2><div><ol>
-<li><b>Buy the frame</b><span class="mut">Feet at least 600 mm, 100 kg limit, anti-collision stop, locking buttons.</span></li>
+<li><b>Buy the frame</b><span class="mut">It must slide out to your width. Feet at least 600 mm, 100 kg limit, anti-collision stop, locking buttons.</span></li>
 <li><b>Cut the board</b><span class="mut">After measuring the frame. Then laminate and band the edges.</span></li>
 <li><b>Assemble and wire</b><span class="mut">Have an electrician check it before you switch on.</span></li></ol>
 <dl><div><dt>Desktop</dt><dd id="dt"></dd></div><div><dt>Height, depends on frame</dt><dd>745 to 1235 mm</dd></div><div><dt>Inside each drawer</dt><dd id="dr"></dd></div><div><dt>Board</dt><dd>18 mm BWR plywood</dd></div><div><dt>Finish</dt><dd>1 mm laminate (Sunmica)</dd></div></dl></div></section>
@@ -94,12 +104,12 @@ dl{margin:0;border-top:1px solid var(--line)}dl div{display:flex;justify-content
 footer{border-top:1px solid var(--line);padding-block:clamp(40px,5vw,64px);display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:end}footer b{font-weight:500;font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;line-height:1.1}footer nav{display:flex;gap:20px}footer a{color:inherit;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
 </style>
 <style>
-dd{white-space:nowrap}footer p a{min-height:0!important;display:inline!important;padding-block:12px}
+dd{white-space:nowrap;flex:none}#cost dt{color:var(--ink)}#cost small{display:block;font-size:14px;color:var(--mut)}#cost small a{color:inherit;text-underline-offset:3px;display:inline-block;padding-block:4px}footer p a{min-height:0!important;display:inline!important;padding-block:12px}
 #note:empty{display:none}#note{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));translate:-50% 0;z-index:40;width:max-content;max-width:min(92vw,460px);padding:12px 20px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:15px;line-height:1.4}
 #views i{display:block;aspect-ratio:3/2;border-radius:4px;background:var(--soft) 0 0/200% 200%}
 @media(max-width:760px){
 main>section{padding-block:52px}h2{font-size:27px}#acts{padding-top:12px}
-#pick{gap:28px}#pick .l{gap:24px}#pick h2{margin-bottom:-4px}
+#pick{gap:24px}#show{display:contents}#desk{order:-3}#show figcaption{order:-2;padding-top:0;margin-top:-12px}#fr{order:9;margin-top:0;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:16px}#pick .l{gap:24px}#pick h2{margin-bottom:-4px}
 .opt{display:grid;grid-template-columns:1fr 1fr}.opt button{min-height:50px;justify-content:center}
 .cta,.line{width:100%;min-height:52px}#take .hd h2{width:100%}#take .hd{gap:16px;margin-bottom:20px}
 .pair{gap:24px;margin-top:40px}.pair>div:not(#xs){justify-items:stretch;gap:10px}
@@ -108,7 +118,7 @@ main>section{padding-block:52px}h2{font-size:27px}#acts{padding-top:12px}
 #cost,#how{gap:20px}dl div{gap:14px}footer{gap:20px}
 }
 </style>
-<footer class="w"><div><p class="mut" style="font-size:15px;margin-bottom:6px">Designed by</p><b>Hitesh Suthar</b><nav id="links"></nav></div><p class="mut" style="font-size:15px;max-width:44ch">A design, not yet built or tested. Have someone qualified check it before use. If you build one, share what you learned.<br><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use it, change it, sell it. Just credit Hitesh Suthar.</p></footer>
+<footer class="w"><div><p class="mut" style="font-size:15px;margin-bottom:6px">Designed by</p><b>Hitesh Suthar</b><nav id="links"></nav></div><p class="mut" style="font-size:15px;max-width:44ch">A reference design. Go through it with your carpenter before building. If you build one, share what you learned.<br><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use it, change it, sell it. Just credit Hitesh Suthar.</p></footer>
 <script src="page.js"></script>
 <script type="module" src="live.js"></script>
 </body></html>

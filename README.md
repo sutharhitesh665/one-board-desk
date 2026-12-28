@@ -25,20 +25,23 @@ Numbers 1 to 11 are cut from the board, 28 pieces in all. A is the lift frame, B
 
 ## Build it
 
-1. Choose a frame that carries 100 kg or more, has feet at least 600 mm long, stops when it hits something, and has buttons that lock.
+1. Choose a frame that slides out to your width (1080, 1380, 1480 or 1680 mm), carries 100 kg or more, has feet at least 600 mm long, stops when it hits something, and has buttons that lock.
 2. Measure the frame when it arrives, then cut the board.
 3. Follow [BUILD.md](BUILD.md) for the shopping list, tools and all 25 steps.
 
-Rough cost in India, December 2026, for the 1500 mm desk:
+Cost in India, from prices listed on 28 December 2026:
 
 | | ₹ |
 |---|---|
-| Steel frame, dual motor | 15,900 to 24,500 |
-| Plywood and laminate | 3,000 to 6,000 |
-| Hardware and carpenter | 5,000 to 8,000 |
-| **Total** | **23,900 to 38,500** |
+| Steel frame, dual motor, 1075 to 1800 mm wide | 24,205 to 27,810 |
+| Plywood, one 18 mm BWR sheet | 1,440 to 5,120 |
+| Laminate, one coloured and one backing sheet | 1,500 to 2,100 |
+| Drawer slides, two pairs | 370 to 610 |
+| Adhesive, edge band and cable tray | 1,370 to 3,200 |
+| Carpenter, 3 to 4 days | 2,700 to 5,600 |
+| **Total** | **31,600 to 44,400** |
 
-Hardware and labour are guesses. The rest comes from online listings.
+The number of carpenter days is an estimate. Screws, wood glue, sealer, power strip and cables are extra. The project page links to each price.
 
 ## Stay safe
 
