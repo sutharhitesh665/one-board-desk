@@ -65,7 +65,7 @@ let hall,back;const HS={place:'hall',h:0,open:false};
 const ROWS=[['View','place',[['hall','Hall'],['room','Room'],['apart','Take apart']]],['Height','h',[[0,'75 cm'],[1,'90'],[2,'108'],[3,'123']]],['Size','size',SIZES.map((s,i)=>[i,String(s.l)])],['Colour','col',COLS.map((c,i)=>[i,c[0],c[1]])],['Drawers','open',[[false,'Closed'],[true,'Open']]]];
 const panel=()=>{const at=k=>k in HS?HS[k]:S[k];$('hp').innerHTML=ROWS.map(([t,k,o])=>`<div${k==='place'||k==='h'?' class="main"':''}><span class="k2" id="k-${k}">${t}</span><div class="seg" role="group" aria-labelledby="k-${k}">${o.map(([v,n,c],i)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${at(k)===v}"${HS.place==='apart'&&(k==='h'||k==='open')?' disabled':''}>${c?`<i style="background:${c}"></i><span class="cn">${n}</span>`:n}</button>`).join('')}</div></div>`).join('')};
 $('hp').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.k,i=+b.dataset.i,v=ROWS.find(r=>r[1]===k)[2][i][0];if(k in HS)HS[k]=v;else S[k]=v;draw();$('hp').querySelector(`[data-k=${k}][data-i="${i}"]`).focus({preventScroll:true});begin()};
-const hero=document.documentElement.classList.contains('hero'),box=$('hall');
+let hero=document.documentElement.classList.contains('hero');const box=$('hall');
 const push=()=>hall&&hall.set({...HS,size:S.size,col:S.col});
 // The hero shows the hall itself. "All options" grows the same view to the whole screen.
 const wide=on=>{if(box.classList.contains('in')===!on)return;box.classList.toggle('in',!on);if(on){box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','The desk in 3D')}else['role','aria-modal','aria-label'].forEach(a=>box.removeAttribute(a));document.documentElement.style.overflow=on?'hidden':'';rest().forEach(e=>e.inert=on);$('hx').textContent=on?'Close':'All options';$('hx').setAttribute('aria-expanded',on);$('hx').focus({preventScroll:true});if(hall)hall.full(on)};
@@ -73,11 +73,14 @@ let going;const begin=()=>going||=(async()=>{const clear=()=>{hall=null;box.clas
  try{const m=await import('./hall.js');hall=m.open($('h3'),S,{phone,act(k,v){if(k in HS)HS[k]=v;else S[k]=v;draw();if(k==='size'&&hall)hall.set({front:true})},pad:()=>box.classList.contains('in')?[phone&&innerHeight>520?120:8,innerWidth<700?172:76]:[0,0],lost(){clear();going=null;$('hm').textContent='The 3D view stopped. Pick any option to start it again.'}});await hall.ready;push();hall.full(!box.classList.contains('in'));$('hm').textContent='';box.classList.add('on');if(!seen)hall.stop()}
  catch(x){clear();$('hm').textContent='The 3D view could not start on this device. The pictures and files on the page still work.'}})();
 let seen=true;
-if(hero){box.hidden=false;panel();$('hx').onclick=()=>{begin();wide(box.classList.contains('in'))};addEventListener('keydown',e=>{if(e.key==='Escape')wide(false)});
+const startHall=()=>{box.hidden=false;panel();$('hx').onclick=()=>{begin();wide(box.classList.contains('in'))};addEventListener('keydown',e=>{if(e.key==='Escape')wide(false)});
  $('acts').innerHTML='Swipe or drag sideways to look around. Tap the labels, or a colour sample on the wall. <a href="https://claude.ai/artifact/3LpeFkuakosAQ4hDSGyLZJ#tab-try-it" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:4px;display:inline-block;padding-block:10px">Open the full 3D model in Claude</a>';
  new IntersectionObserver(e=>{const now=e[e.length-1].isIntersecting;if(now===seen)return;seen=now;if(hall)seen?hall.wake():hall.stop()}).observe($('stage'));
  // Data saver and very small memory: show the picture, and start on the first tap
- const n=navigator,wait=(n.connection&&n.connection.saveData)||(n.deviceMemory&&n.deviceMemory<=2);if(wait)$('hm').textContent='Pick an option below to start the 3D view.';else if(document.readyState==='complete')begin();else addEventListener('load',begin)}
+ const n=navigator,wait=(n.connection&&n.connection.saveData)||(n.deviceMemory&&n.deviceMemory<=2);if(wait)$('hm').textContent='Pick an option below to start the 3D view.';else if(document.readyState==='complete')begin();else addEventListener('load',begin)};
+if(hero)startHall();
+// Inside Claude the page shows the design's own live set. If a visitor cannot have that, the hall takes its place.
+self.useHall=()=>{if(hero)return;hero=true;document.documentElement.classList.add('hero');startHall()};
 let wasUp=innerWidth<=700;addEventListener('resize',()=>{const u=innerWidth<=700;if(u!==wasUp){wasUp=u;draw()}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)fs(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('stage').classList.contains('fs')){fs(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('full').focus()}});
