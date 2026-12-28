@@ -2,6 +2,8 @@
 
 An open design for a height-adjustable desk. The desktop, monitor platform and two drawers are all cut from one 8 × 4 ft sheet of 18 mm plywood.
 
+**See it live: [one-board-desk.pages.dev](https://one-board-desk.pages.dev)**
+
 ![Walnut desk with a monitor platform and two drawers](docs/files/iso-1-0.jpg)
 
 > **Not yet built or tested.** The strength figures are computer estimates. Have someone qualified check the design before you build or use it.
