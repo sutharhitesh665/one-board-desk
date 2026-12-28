@@ -74,3 +74,5 @@ Built one, found a mistake or have a better joint? Open an issue or a pull reque
 ## Licence
 
 Designed by [Hitesh Suthar](https://github.com/sutharhitesh665) ([X](https://x.com/hitesh___suthar)). Licensed under [CC BY 4.0](LICENSE): use it, change it, sell it, and credit Hitesh Suthar.
+
+The person and furniture in the 3D view are other people's openly licensed models. See [the credits](docs/CREDITS.txt).

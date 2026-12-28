@@ -1,5 +1,6 @@
 // The desk in a hall, drawn in the page itself. It draws a frame only when something moves.
 import * as T from 'three';
+import{GLTFLoader}from'three/examples/jsm/loaders/GLTFLoader.js';
 const LEN=[1200,1500,1600,1800],DEP=[600,700,750,750],COL=['#ffffff','#f0efea','#232326','#82878c'];
 const ACC=[['#3c473d','#c4633c'],['#9fb0ba','#2f5f98'],['#47474c','#d79a2b'],['#4c5b6b','#b8432f']];
 const H=[[75,0],[90,155],[108,335],[123,488]];
@@ -27,6 +28,13 @@ export function open(root,S,opts){
  const round=(w,h,d,r)=>{const s=new T.Shape(),x=w/2-r,y=h/2-r;s.absarc(x,y,r,0,Math.PI/2);s.absarc(-x,y,r,Math.PI/2,Math.PI);s.absarc(-x,-y,r,Math.PI,Math.PI*1.5);s.absarc(x,-y,r,Math.PI*1.5,Math.PI*2);const g=new T.ExtrudeGeometry(s,{depth:d-2*r*.6,bevelEnabled:true,bevelSize:r*.6,bevelThickness:r*.6,bevelSegments:low?2:4,curveSegments:low?5:10});g.translate(0,0,-(d-2*r*.6)/2);return g};
  const RB=(p,w,h,d,r,m,x,y,z)=>{const o=new T.Mesh(round(w-r*1.2,h-r*1.2,d,r),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
  const C=(p,a,b,h,m,x,y,z)=>{const o=new T.Mesh(new T.CylinderGeometry(a,b,h,low?20:32),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+ // furniture and the person: see CREDITS.txt for where they come from
+ const pic=(f,flip=false)=>new Promise(k=>new T.TextureLoader().load('p/'+f+'.webp',t=>{t.flipY=flip;t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;k(t)},undefined,()=>k(null)));
+ const got={},model=n=>got[n]||=(async()=>{const r=await fetch(`p/${n}.json`);if(!r.ok)throw 0;const b=atob((await r.json()).b),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return(await new GLTFLoader().parseAsync(u.buffer,'')).scene})();
+ const dress=(o,f)=>{o.traverse(m=>{if(m.isMesh){m.material=f(m.material.name);m.castShadow=m.receiveShadow=true}});return o};
+ const later=(n,f)=>model(n).then(f).then(()=>{R.shadowMap.needsUpdate=true;dirty()}).catch(()=>{});
+ let pl;const plant=()=>(pl||=(async()=>{const[o,a,b]=await Promise.all([model('plant'),pic('plant_base'),pic('plant_leaves')]),pm=M('#fff',{map:a}),lm=M('#fff',{map:b,alphaTest:.5,side:T.DoubleSide,roughness:.7});return dress(o,n=>/leav/.test(n)?lm:pm)})()).then(o=>o.clone());
+ const cushion=(w,h,d,e,bend=0)=>{const g=new T.SphereGeometry(1,low?28:44,low?18:28),a=g.attributes.position,f=(v,s)=>Math.sign(v)*Math.abs(v)**e*s/2;for(let i=0;i<a.count;i++){const x=f(a.getX(i),w);a.setXYZ(i,x,f(a.getY(i),h),f(a.getZ(i),d)-bend*x*x)}g.computeVertexNormals();return g};
  // the two places
  const plane=(p,w,h,m,x,y,z,ry=0,rx=0)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),m);o.position.set(x,y,z);o.rotation.set(rx,ry,0);o.receiveShadow=true;p.add(o);return o};
  const floorM=M('#fff',{map:boards,roughness:.7});
@@ -35,9 +43,11 @@ export function open(root,S,opts){
  function makePlace(n){const g=new T.Group(),hall=n==='hall',x0=hall?-1.75:-1.5,x1=hall?2.35:1.5,d=hall?5:3.6,wc=M(hall?'#d9c7ab':'#c3c6b6',{roughness:1}),tr=M('#f6f2ea'),h=2.7;
   plane(g,x1-x0,h,wc,(x0+x1)/2,h/2,0);plane(g,d,h,wc,x0,h/2,d/2,Math.PI/2);plane(g,d,h,wc,x1,h/2,d/2,-Math.PI/2);
   const f=plane(g,x1-x0,d,floorM,(x0+x1)/2,0,d/2,0,-Math.PI/2);f.position.y=.0005;B(g,x1-x0,.09,.015,tr,(x0+x1)/2,.045,.008);
-  const win=(z)=>{const w=new T.Group();B(w,.06,1.5,1.5,tr,0,0,0);const gl=new T.Mesh(new T.PlaneGeometry(1.36,1.36),new T.MeshBasicMaterial({color:'#cfe3ee'}));gl.rotation.y=-Math.PI/2;gl.position.x=-.032;w.add(gl);B(w,.07,1.4,.04,tr,-.02,0,0);w.position.set(x1-.02,1.6,z);g.add(w)};
+  const win=(z)=>{const w=new T.Group();B(w,.06,1.5,1.5,tr,0,0,0);const gl=new T.Mesh(new T.PlaneGeometry(1.36,1.36),new T.MeshBasicMaterial({color:'#cfe3ee'}));gl.rotation.y=-Math.PI/2;gl.position.x=-.032;w.add(gl);B(w,.07,1.4,.04,tr,-.02,0,0);w.position.set(x1-.02,1.6,z);g.add(w);g.win=w;g.x1=x1};
   if(hall){const dr=new T.Group();B(dr,.98,2.12,.05,tr,0,1.06,0);B(dr,.84,2.02,.02,M('#faf8f3'),0,1.02,.03);for(const y of[.5,1.45])for(const x of[-.2,.2])B(dr,.28,y<1?.62:.8,.012,M('#efebe2'),x,y,.042);C(dr,.018,.018,.05,M('#b08d57',{roughness:.4}),.34,1,.07).rotation.x=Math.PI/2;dr.position.set(1.62,0,.02);g.add(dr);
-   const so=new T.Group(),gm=M('#5f7360',{roughness:.95});RB(so,1.6,.3,.8,.07,gm,0,.3,0);RB(so,1.6,.5,.22,.08,gm,0,.6,-.32);RB(so,.2,.5,.8,.07,gm,-.78,.42,0);RB(so,.2,.5,.8,.07,gm,.78,.42,0);RB(so,.4,.36,.13,.05,M('#d9c9ae',{roughness:1}),.45,.62,-.14).rotation.set(-.25,-.1,.1);for(const x of[-.7,.7])for(const z of[-.3,.3])C(so,.02,.015,.13,M('#6b4a30'),x,.07,z);so.rotation.y=-Math.PI/2;so.position.set(1.85,0,2.3);g.add(so)}
+   later('sofa',o=>{const fab=low?M('#55705d',{roughness:.9}):new T.MeshPhysicalMaterial({color:'#48624f',roughness:.85,sheen:1,sheenRoughness:.45,sheenColor:new T.Color('#9fbfa6')}),leg=M('#2a2422',{roughness:.5}),ft=M('#b08d57',{roughness:.4,metalness:.3});dress(o,n=>/fabric/.test(n)?fab:/feet/.test(n)?ft:leg);o.rotation.y=-Math.PI/2;o.position.set(1.72,0,2.5);g.add(o)});
+   if(!low)plant().then(o=>{o.scale.multiplyScalar(1.15);o.position.set(1.98,0,.95);g.add(o);R.shadowMap.needsUpdate=true;dirty()}).catch(()=>{})}
+  else if(!low)later('seat',async o=>{const[a,b]=await Promise.all([pic('seat_fabric_mystere_mango_velvet'),pic('seat_wood_brown')]),fa=M('#c9764a',{map:a}),wo=M('#8a5c3c',{map:b}),me=M('#8c8a86',{roughness:.4});dress(o,n=>/fabric/.test(n)?fa:/wood/.test(n)?wo:me);o.rotation.y=-1.1;o.position.set(1.0,0,2.35);g.add(o)})
   if(!low||!hall)win(hall?1.2:1.35);
   if(!low){const rug=C(g,hall?1.25:1,hall?1.25:1,.012,M(hall?'#d9cbb2':'#8b9a8c',{roughness:1}),0,.007,1.35);rug.castShadow=false;
    const lp=new T.Group();C(lp,.17,.22,.28,new T.MeshStandardMaterial({color:'#f3e3c3',emissive:'#ffd9a0',emissiveIntensity:.35}),0,1.5,0);C(lp,.012,.012,1.4,M('#6b4a30'),0,.7,0);C(lp,.14,.15,.025,M('#4a3526'),0,.013,0);lp.position.set(-1.22,0,.35);g.add(lp);
@@ -69,27 +79,34 @@ export function open(root,S,opts){
   const mt=new T.Mesh(new T.BoxGeometry(620,300,3),pad);mt.position.set(0,-W/2+190,Z+1.5);pr(mt);
   cy(39,35,90,cup,L/2-150,-W/2+170,Z);const hd=new T.Mesh(new T.TorusGeometry(24,6,8,20),cup);hd.rotation.x=Math.PI/2;hd.position.set(L/2-108,-W/2+170,Z+46);pr(hd);
   const bk=new T.Mesh(new T.BoxGeometry(150,210,26),M('#2f5a4a'));bk.position.set(-L/2+150,-W/2+200,Z+13);bk.rotation.z=.2;pr(bk);
-  if(!low){cy(56,45,92,M('#efe9dc'),-L/2+120,W/2-130,Z);sd=11;const lf=[M('#4d7a45'),M('#3b6338')];for(let n=0;n<22;n++){const a=n*2.4,r=18+rnd()*58,o=new T.Mesh(new T.SphereGeometry(1,10,8),lf[n%2]);o.scale.set(32,14,44);o.rotation.set(rnd()*1.2-.6,rnd()*1.2-.6,a);o.position.set(-L/2+120+Math.cos(a)*r,W/2-130+Math.sin(a)*r,Z+115+rnd()*110);pr(o)}}
+  plant().then(o=>{if(cur!==i)return;o.scale.multiplyScalar(low?380:400);o.rotation.x=Math.PI/2;o.position.set(-L/2+130,W/2-140,Z);const b=o.position.clone(),q=parts.find(p=>p.n==='prop');add('prop',o,b);if(q)o.position.copy(b);pose();dirty()}).catch(()=>{});
   cur=i;paint();for(const k in places)places[k].position.z=WZ();pose();frame0();dirty()}
  function paint(){skin.map=st.col?null:wal;skin.color.set(COL[st.col]);skin.needsUpdate=true;pad.color.set(ACC[st.col][0]);cup.color.set(ACC[st.col][1])}
  // person and chair
- const body=M('#c9c6bf',{roughness:.9}),man=new T.Group(),limb={};sc.add(man);
- const J={sit:{hip:[0,.5,0],neck:[0,1.08,-.02],head:[0,1.27,-.05],ls:[.19,1.03,0],le:[.23,.8,-.16],lw:[.15,.78,-.4],lk:[.11,.53,-.43],la:[.11,.07,-.4],lt:[.11,.04,-.55]},stand:{hip:[0,.92,0],neck:[0,1.48,0],head:[0,1.67,-.03],ls:[.19,1.43,0],le:[.25,1.16,-.05],lw:[.17,1.14,-.31],lk:[.1,.49,-.01],la:[.1,.07,.02],lt:[.1,.04,-.12]}};
- const BONES=[['hip','neck',.125],['ls','le',.047],['le','lw',.038],['hl','lk',.072],['lk','la',.05],['la','lt',.04]];
- for(const s of[1,-1])for(const[a,b,r]of BONES){if(s<0&&a==='hip')continue;const o=new T.Group(),c=new T.Mesh(new T.CylinderGeometry(r,r,1,14),body),u=new T.Mesh(new T.SphereGeometry(r,14,10),body),v=u.clone();o.add(c,u,v);o.traverse(m=>{m.castShadow=m.receiveShadow=true});man.add(o);limb[a+b+s]={o,c,u,v,a,b,s}}
- const headM=new T.Mesh(new T.SphereGeometry(.105,24,18),body);headM.scale.set(.86,1.15,1);headM.castShadow=true;man.add(headM);const chest=new T.Mesh(new T.SphereGeometry(.17,20,14),body);chest.scale.set(1.2,1,.72);chest.castShadow=true;man.add(chest);
- const jp={},V=(a,s=1)=>new T.Vector3(a[0]*s,a[1],a[2]);
- function setMan(k){for(const n in J.sit)jp[n]=J.sit[n].map((v,i)=>v+(J.stand[n][i]-v)*k);jp.hl=[jp.lk[0]*.95,jp.hip[1]-.02,jp.hip[2]];
-  for(const n in limb){const l=limb[n],A=V(jp[l.a],l.s),D=V(jp[l.b],l.s),d=D.clone().sub(A),len=d.length();l.c.scale.y=len;l.c.position.copy(A).addScaledVector(d,.5);l.c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());l.u.position.copy(A);l.v.position.copy(D)}headM.position.copy(V(jp.head));chest.position.set(0,jp.ls[1]-.08,jp.neck[2]+.01)}
- const chair=new T.Group(),cm=M('#3b4a5e',{roughness:.95}),dk=M('#2b2c2e',{roughness:.6});RB(chair,.48,.46,.075,.03,cm,0,.43,0).rotation.x=Math.PI/2;RB(chair,.44,.5,.06,.028,cm,0,.8,.25);B(chair,.06,.32,.025,dk,0,.55,.27);C(chair,.026,.026,.33,dk,0,.23,0);for(let i=0;i<5;i++){const a=i*1.2566,o=B(chair,.29,.03,.045,dk,Math.cos(a)*.145,.07,Math.sin(a)*.145);o.rotation.y=-a;const w=C(chair,.026,.026,.045,dk,Math.cos(a)*.28,.027,Math.sin(a)*.28);w.rotation.z=Math.PI/2}sc.add(chair);
+ const man=new T.Group(),bo={},rest={},V3=(x,y,z)=>new T.Vector3(x,y,z),UP=V3(0,1,0);sc.add(man);let rig=null,hipY=0;
+ later('man',async o=>{const[b,h,e]=await Promise.all([pic('man_body',true),pic('man_head',true),pic('man_opacity',true)]);const bm=M('#fff',{map:b,roughness:.85}),hm=M('#fff',{map:h,roughness:.7}),em=M('#fff',{map:e,alphaTest:.4,alphaToCoverage:true,side:T.DoubleSide,roughness:.8});
+  dress(o,n=>/head/.test(n)?hm:/opac/.test(n)?em:bm);o.traverse(m=>{m.frustumCulled=false;if(m.isBone||/^Bip01/.test(m.name))bo[m.name.replace('Bip01_','')]=m});
+  const w=new T.Group();w.rotation.y=Math.PI;w.scale.setScalar(.0097);w.add(o);man.add(w);const p=man.position.clone();man.position.set(0,0,0);man.updateMatrixWorld(true);for(const n in bo)rest[n]={q:bo[n].getWorldQuaternion(new T.Quaternion()),p:bo[n].getWorldPosition(V3())};man.position.copy(p);hipY=rest.Bip01.p.y;rig=w;pose()});
+ // aim every bone from the pose it was drawn in; positions are in the person's own space
+ const bw={},turn=(n,q)=>{bw[n]=q;const b=bo[n];b.quaternion.copy((bw[b.parent.name.replace('Bip01_','')]||b.parent.getWorldQuaternion(new T.Quaternion())).clone().invert().multiply(q));b.updateMatrixWorld(true)},at=n=>man.worldToLocal(bo[n].getWorldPosition(V3()));
+ const tilt=(n,a)=>turn(n,new T.Quaternion().setFromAxisAngle(V3(1,0,0),a).multiply(rest[n].q)),aim=(n,k,d)=>turn(n,new T.Quaternion().setFromUnitVectors(rest[k].p.clone().sub(rest[n].p).normalize(),d.clone().normalize()).multiply(rest[n].q));
+ function reach(a,b,c,to,pole){const A=at(a),l1=rest[a].p.distanceTo(rest[b].p),l2=rest[b].p.distanceTo(rest[c].p),d=to.clone().sub(A),L=Math.min(d.length(),(l1+l2)*.995);d.normalize();const x=(l1*l1-l2*l2+L*L)/(2*L),y=Math.sqrt(Math.max(0,l1*l1-x*x)),n=pole.clone().addScaledVector(d,-pole.dot(d)).normalize(),mid=d.clone().multiplyScalar(x).addScaledVector(n,y);aim(a,b,mid);aim(b,c,d.multiplyScalar(L).sub(mid))}
+ function setMan(k,wy,wz){if(!rig)return;man.updateMatrixWorld(true);const mix=(a,b)=>a+(b-a)*k,B0=bo.Bip01;
+  B0.position.copy(B0.parent.worldToLocal(man.localToWorld(V3(0,mix(.555,hipY-.008),mix(.03,.02)))));B0.updateMatrixWorld(true);
+  const ln=mix(-.03,-.05);turn('Bip01',rest.Bip01.q.clone());turn('Pelvis',rest.Pelvis.q.clone());tilt('Spine',ln*.5);tilt('Spine1',ln);tilt('Spine2',ln*1.5);tilt('Neck',mix(-.06,-.1));tilt('Head',mix(-.1,-.2));
+  for(const[S,s]of[['L',-1],['R',1]]){const e=rest[S+'_Thigh'].p.x>0?1:-1;
+   turn(S+'_Clavicle',rest[S+'_Clavicle'].q.clone());reach(S+'_UpperArm',S+'_Forearm',S+'_Hand',V3(e*.125,wy,wz),V3(e*.75,-1,.35));
+   const hd=rest[S+'_Finger2'].p.clone().sub(rest[S+'_Hand'].p).normalize(),fl=V3(-e*Math.abs(hd.y),-Math.abs(hd.x),0).normalize(),X=(a,b)=>{const z=a.clone().cross(b).normalize();return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(a,z.clone().cross(a).normalize(),z))},to=V3(-e*.12,-.12,-1).normalize();turn(S+'_Hand',X(to,V3(0,-1,-.1)).multiply(X(hd,fl).invert()).multiply(rest[S+'_Hand'].q));
+   reach(S+'_Thigh',S+'_Calf',S+'_Foot',V3(e*mix(.13,.11),rest[S+'_Foot'].p.y,mix(-.4,k<1?-.4*(1-k):.02)),V3(e*.12,.25,-1));turn(S+'_Foot',new T.Quaternion().setFromAxisAngle(UP,-e*.1).multiply(rest[S+'_Foot'].q))}}
+ const chair=new T.Group(),cm=M('#3b4a5e',{roughness:.95}),dk=M('#2b2c2e',{roughness:.6});const put=(g,m,x,y,z,rx=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.x=rx;o.castShadow=o.receiveShadow=true;chair.add(o)};put(cushion(.5,.09,.48,.42),cm,0,.425,0);put(cushion(.46,.56,.075,.42,.55),cm,0,.83,.265,.1);for(const x of[-.28,.28]){put(cushion(.06,.03,.26,.5),dk,x,.64,.03);B(chair,.022,.24,.04,dk,x,.52,.06);B(chair,.1,.02,.04,dk,x*.86,.4,.06)}B(chair,.06,.32,.025,dk,0,.55,.27);C(chair,.026,.026,.33,dk,0,.23,0);for(let i=0;i<5;i++){const a=i*1.2566,o=B(chair,.29,.03,.045,dk,Math.cos(a)*.145,.07,Math.sin(a)*.145);o.rotation.y=-a;const w=C(chair,.026,.026,.045,dk,Math.cos(a)*.28,.027,Math.sin(a)*.28);w.rotation.z=Math.PI/2}sc.add(chair);
  // state that moves
  const v={lift:0,dr:0,ex:0,up:0},goal={...v};
  function pose(){const e=v.ex;for(const p of parts){const x=p.x,hide=e>.02&&!x;p.o.visible=!hide;p.o.position.copy(p.b);if(x)p.o.position.add(new T.Vector3(x[0]*e,x[1]*e,x[2]*e));if(p.mv)p.o.position.z+=v.lift;if(/^drawer/.test(p.n))p.o.position.y-=v.dr*190;if(/^mid/.test(p.n))p.o.position.y-=v.dr*95}
-  const f=DEP[st.size]/2000,on=st.place!=='apart';man.visible=chair.visible=on;setMan(v.up);const k=v.up;man.position.set(.24*k+.42*Math.sin(k*Math.PI)*.8,0,f+.42-.1*k);chair.position.set(.78*k,0,f+.44+.42*k);chair.rotation.y=.5*k;R.shadowMap.needsUpdate=true}
+  const f=DEP[st.size]/2000,on=st.place!=='apart';man.visible=chair.visible=on;const k=v.up;man.position.set(0,0,f+.33-.05*k);if(on)setMan(k,.8+v.lift/1000,-.4+.05*k);chair.position.set(.8*k,0,f+.36+.5*k);chair.rotation.y=.5*k;R.shadowMap.needsUpdate=true}
  // camera
  const c={a:-.62,e:.16,d:4,ty:.86,tx:.05},cg={...c};let box=[1,1];
  function frame0(now){const asp=box[0]/box[1],ap=st.place==='apart',w=LEN[st.size]/1000+(ap?1:.75),tall=ap?1.9:2.15,vt=2*Math.tan(cam.fov*Math.PI/360);cg.d=Math.min(st.place==='room'?7:8,Math.max(w/(vt*asp),tall/vt)+.35);cg.ty=ap?.86:.9;if(now)Object.assign(c,cg)}
- function place(){const x=Math.sin(c.a)*Math.cos(c.e)*c.d+c.tx,y=Math.max(.15,c.ty+Math.sin(c.e)*c.d),z=Math.cos(c.a)*Math.cos(c.e)*c.d;cam.position.set(x,y,z);cam.lookAt(c.tx,c.ty,0);cam.updateMatrixWorld()}
+ function place(){const x=Math.sin(c.a)*Math.cos(c.e)*c.d+c.tx,y=Math.max(.15,c.ty+Math.sin(c.e)*c.d),z=Math.cos(c.a)*Math.cos(c.e)*c.d;cam.position.set(x,y,z);cam.lookAt(c.tx,c.ty,0);for(const k in places){const g=places[k];if(g.win)g.win.visible=x<g.x1-.05}cam.updateMatrixWorld()}
  let raf=0,last=0,alive=true;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  function tick(t){raf=0;if(!alive)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;let mv=false,ps=false;
   for(const k in v){const r=goal[k]-v[k];if(r){const sp=k==='lift'?300:k==='up'?1.1:1.5;const s=calm?Math.abs(r):sp*dt;v[k]=Math.abs(r)<=s?goal[k]:v[k]+Math.sign(r)*s;ps=mv=true}}
@@ -108,7 +125,7 @@ export function open(root,S,opts){
  const zoom=k=>{cg.d=Math.max(1.5,Math.min(8.5,cg.d*k));dirty()};cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))},{passive:false});
  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(k){e.preventDefault();cg.a=Math.max(-1.25,Math.min(1.1,cg.a+k[0]));cg.e=Math.max(-.02,Math.min(.95,cg.e+k[1]));dirty()}});
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();opts.lost&&opts.lost()});
- function go(){const n=st.place==='room'?'room':'hall';if(!places[n]){makePlace(n).position.z=WZ()}for(const k in places)places[k].visible=k===n;const ap=st.place==='apart';goal.ex=ap?1:0;goal.lift=ap?0:H[st.h][1];goal.dr=st.open&&!ap?1:0;goal.up=st.h&&!ap?1:0;if(ap)cg.e=.3;pose();frame0();dirty()}
+ let was='';function go(){const n=st.place==='room'?'room':'hall';if(!places[n]){makePlace(n).position.z=WZ()}for(const k in places)places[k].visible=k===n;const ap=st.place==='apart';goal.ex=ap?1:0;goal.lift=ap?0:H[st.h][1];goal.dr=st.open&&!ap?1:0;goal.up=st.h&&!ap?1:0;if(ap)cg.e=.3;pose();if(was!==st.place){was=st.place;frame0()}dirty()}
  go();const ready=build().then(()=>{size();frame0(true);dirty()});
  return{ready,st,set(o){const s=o.size!==undefined&&o.size!==st.size,cc=o.col!==undefined&&o.col!==st.col;Object.assign(st,o);if(cc)paint();if(s)build().catch(()=>{});go()},stop(){alive=false;cancelAnimationFrame(raf);raf=0},wake(){alive=true;size();dirty()},v,info:()=>R.info.render}
 }
