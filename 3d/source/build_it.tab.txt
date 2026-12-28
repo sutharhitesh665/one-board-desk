@@ -1,0 +1,1623 @@
+{
+ "title": "Build it",
+ "about": "Every wooden part from one 8 × 4 ft board",
+ "show": "build",
+ "format": "4.160",
+ "buy": [
+  {
+   "name": "{material} (IS 303), 18 mm, one full 8 × 4 ft sheet",
+   "parts": [
+    "tabletop.part",
+    "riser_top.part",
+    "drawer_front.part",
+    "riser_plate.part",
+    "riser_web.part",
+    "case_hanger.part",
+    "case_side.part",
+    "case_back.part",
+    "drawer_side.part",
+    "drawer_end.part",
+    "drawer_back.part",
+    "drawer_floor.part"
+   ],
+   "size": [
+    "2440 mm",
+    "1220 mm",
+    "18 mm"
+   ],
+   "kerf": "4 mm",
+   "color": "#d3b487",
+   "holdable": [
+    "200 mm",
+    "60 mm"
+   ],
+   "spare": 0,
+   "note": "One board makes every wooden part. Pick a flat one, with no gaps in its edges.",
+   "pieces": [
+    {
+     "part": "tabletop.part",
+     "size": [
+      "{tabletop.length - 2 mm}",
+      "{tabletop.depth - 2 mm}"
+     ]
+    },
+    {
+     "part": "riser_top.part",
+     "size": [
+      "{riser_top.length - 2 mm}",
+      "{riser_top.depth - 2 mm}"
+     ]
+    },
+    {
+     "part": "drawer_front.part",
+     "size": [
+      "{drawer_front.width - 2 mm}",
+      "{drawer_front.height - 2 mm}"
+     ]
+    },
+    "riser_plate.part",
+    "riser_web.part",
+    "case_hanger.part",
+    "case_side.part",
+    "case_back.part",
+    "drawer_side.part",
+    "drawer_end.part",
+    "drawer_back.part",
+    "drawer_floor.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Mark every piece on the one board",
+     "note": "Trim one long edge straight first, and measure from it.\nBanded pieces are marked 2 mm small, since the edge band adds 1 mm a side.\nLeave the blade's width between pieces.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Cut the board into all its pieces",
+    "note": "Wear eye, ear and dust protection for every saw cut.\nTwo people for the long cuts. Clamp a straight guide.\nTake the desk top out first, then the strips, then the small pieces.\nCut the short leg pieces from a long strip that is clamped down, never from a loose offcut.\nWrite each piece's name on it.",
+    "do": {
+     "tool": "circular_saw",
+     "in": "sawhorses",
+     "using": [
+      "straightedge"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Laminate (mica) in your colour, matt, 1 mm, 8 × 4 ft sheet",
+   "size": [
+    "2440 mm",
+    "1220 mm",
+    "1 mm"
+   ],
+   "kerf": "4 mm",
+   "color": "#75503a",
+   "holdable": [
+    0,
+    0
+   ],
+   "spare": 0,
+   "note": "Walnut, white, black or grey. For every face that shows.",
+   "pieces": [
+    {
+     "name": "Desk top, upper face",
+     "size": [
+      "{tabletop.length + 10 mm}",
+      "{tabletop.depth + 10 mm}"
+     ],
+     "count": 1
+    },
+    {
+     "name": "Platform, upper face",
+     "size": [
+      "{riser_top.length + 10 mm}",
+      "{riser_top.depth + 10 mm}"
+     ],
+     "count": 1
+    },
+    {
+     "name": "Drawer front, outer face",
+     "size": [
+      "{drawer_front.width + 10 mm}",
+      "{drawer_front.height + 10 mm}"
+     ],
+     "count": 2
+    },
+    {
+     "name": "Leg web, side",
+     "size": [
+      "204 mm",
+      "110 mm"
+     ],
+     "count": 4
+    },
+    {
+     "name": "Leg plate, outer face",
+     "size": [
+      "130 mm",
+      "110 mm"
+     ],
+     "count": 4
+    }
+   ],
+   "step": {
+    "mark": {
+     "title": "Mark the coloured laminate",
+     "note": "Each piece is 10 mm bigger than its board, both ways. You trim it after gluing.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Cut the coloured laminate",
+    "note": "Score with a laminate cutter, good face up, and snap it upward.\nWear gloves and eye protection: the edges are sharp.",
+    "do": {
+     "tool": "utility_knife",
+     "using": [
+      "straightedge"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Backing laminate, plain, 1 mm, 8 × 4 ft sheet",
+   "size": [
+    "2440 mm",
+    "1220 mm",
+    "1 mm"
+   ],
+   "kerf": "4 mm",
+   "color": "#b9b3a8",
+   "holdable": [
+    0,
+    0
+   ],
+   "spare": 0,
+   "note": "Same thickness as the coloured one. Laminate on one face only would bow the board.",
+   "pieces": [
+    {
+     "name": "Desk top, underside",
+     "size": [
+      "{tabletop.length + 10 mm}",
+      "{tabletop.depth + 10 mm}"
+     ],
+     "count": 1
+    },
+    {
+     "name": "Platform, underside",
+     "size": [
+      "{riser_top.length + 10 mm}",
+      "{riser_top.depth + 10 mm}"
+     ],
+     "count": 1
+    },
+    {
+     "name": "Drawer front, back",
+     "size": [
+      "{drawer_front.width + 10 mm}",
+      "{drawer_front.height + 10 mm}"
+     ],
+     "count": 2
+    }
+   ],
+   "step": {
+    "mark": {
+     "title": "Mark the backing laminate",
+     "note": "Each piece is 10 mm bigger than its board, both ways. You trim it after gluing.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Cut the backing laminate",
+    "note": "Score with a laminate cutter, good face up, and snap it upward.\nWear gloves and eye protection: the edges are sharp.",
+    "do": {
+     "tool": "utility_knife",
+     "using": [
+      "straightedge"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Edge band to match the laminate, 1 mm thick, 22 mm wide, 15 m"
+  },
+  {
+   "name": "Contact adhesive, 2 litres",
+   "note": "For laminate and edge band. Never use heat or a flame near it"
+  },
+  {
+   "name": "Wood glue, waterproof PVA, 500 g"
+  },
+  {
+   "name": "Clear wood sealer, 500 ml",
+   "note": "For the drawers, cases and bare edges. Buy an organic-vapour respirator with it"
+  },
+  {
+   "name": "Sandpaper, 120 and 180 grit"
+  },
+  {
+   "name": "4 × 50 mm countersunk wood screws",
+   "count": 10,
+   "note": "8 used: platform legs, up through the desk top"
+  },
+  {
+   "name": "4 × 45 mm countersunk wood screws",
+   "count": 15,
+   "note": "12 used: case top boards to case sides"
+  },
+  {
+   "name": "4 × 40 mm countersunk wood screws",
+   "count": 45,
+   "note": "36 used: drawer boxes, case backs and platform legs"
+  },
+  {
+   "name": "4 × 30 mm countersunk wood screws",
+   "count": 30,
+   "note": "24 used: cases to the desk top, and drawer fronts. No longer, or they poke through"
+  },
+  {
+   "name": "3.5 × 12 mm pan-head screws",
+   "count": 30,
+   "note": "24 used: drawer slides"
+  },
+  {
+   "name": "5 × 20 mm pan-head screws with washers",
+   "count": 10,
+   "note": "8 used: metal frame to the desk top. Do not use longer ones from the frame's box"
+  },
+  {
+   "name": "4 × 16 mm pan-head screws",
+   "count": 10,
+   "note": "8 used: cable tray"
+  },
+  {
+   "name": "3.5 × 16 mm pan-head screws",
+   "count": 6,
+   "note": "4 used: mains lead clamps"
+  },
+  {
+   "name": "8 × 35 mm dowels, extra",
+   "count": 4,
+   "note": "For the front joints of the platform legs, on top of the 8 listed"
+  },
+  {
+   "name": "HDMI or USB-C monitor cable, 2 m"
+  },
+  {
+   "name": "Screw-on cable clips, 10",
+   "note": "Largest cable must sit loose in them"
+  },
+  {
+   "name": "Hook-and-loop cable ties, 15, 400 mm long and 10 to 15 mm wide",
+   "note": "Two of them hold the power strip in the tray"
+  },
+  {
+   "name": "Spiral cable sleeve, 1.5 m",
+   "note": "For the one bundle that goes to the wall"
+  },
+  {
+   "name": "Closing or brush caps for the two 60 mm cable rings",
+   "count": 2,
+   "note": "Or buy rings that have them. They are meant to slow a spilled drink above the power strip"
+  },
+  {
+   "name": "Screen safety strap, pair",
+   "note": "For the 39 inch screen: ties its stand to the platform. Screws no longer than 15 mm"
+  }
+ ],
+ "tools": [
+  "Circular saw with a long straight guide, or a table saw",
+  "Jigsaw with a fine blade",
+  "Laminate cutter and a flush trimmer or fine flat file",
+  "Drill and driver, with a depth stop or tape",
+  "Bits: 3, 3.5, 4.5 and 8 mm, and a countersink",
+  "Hole saw: 60 mm",
+  "Tape measure and square",
+  "Six clamps of 300 mm or more",
+  "Rubber roller or block, for the laminate",
+  "Sanding block and brush"
+ ],
+ "inputs": [
+  "0 <= main.size <= 3",
+  "0 <= main.finish <= 3",
+  "0 <= main.ultrawide <= 1",
+  "rail_pads.count = 6"
+ ],
+ "before": [
+  {
+   "title": "One board, your size, your colour",
+   "note": "Every wooden part comes from one 8 × 4 ft plywood board, drawers and monitor platform included.\nPick your size and colour in Parts first. Every cut here follows them, built around how you work.\nChosen: {tabletop.length as length} × {tabletop.depth as length}."
+  },
+  {
+   "title": "Pick a frame that passes these checks",
+   "note": "Ask the seller before you pay, whatever the price:\n- It carries 100 kg or more.\n- Its feet are at least 600 mm long, front to back. For 1500 mm desks and larger, 650 mm or more is better.\n- It stops and backs off when it hits something.\n- Its buttons lock, or work only while held.\nIf any answer is no, or not clear, choose another frame."
+  },
+  {
+   "title": "Measure the delivered frame",
+   "note": "It must stretch to {lift_frame.width as length} over its side brackets. Many here stretch from about 1,050 to 1,700 mm or more.\nIts side brackets must be shorter than {tabletop.depth - 20 mm as length}.\nDo not cut drawer cases, drawers or slides until you have measured the delivered frame.\nIts front rail must sit at least 10 mm behind the drawer cases, which end {tabletop.drawer_set + case_hanger.depth as length} from the desk's front edge."
+  },
+  {
+   "title": "Check the slides, wall and pinboard",
+   "note": "Order two pairs of {slide_pair.length as length} slides. Measure one: the drawing allows 13 mm each side.\nMark where the platform, screen and rear edge will be at full height. Move the pinboard if it comes within 50 mm of any of them.\nOn the 1200 × 600 size the frame's feet reach out behind the desk. Stand it about 30 mm further from the wall."
+  },
+  {
+   "title": "Pick a safer power strip",
+   "note": "Buy one with an ISI mark, an overload cut-out, shuttered sockets and an earthed 3 m lead.\nIt will hang under the desk, where a child may reach it."
+  },
+  {
+   "title": "Set up for glue and sealer",
+   "note": "Contact adhesive and sealer give off fumes that burn easily.\nWork with doors and windows open, and wear an organic-vapour respirator. A dust mask is not enough.\nNo flames, smoking, heaters or sparks near them until they are dry."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "tabletop.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Glue on the laminate",
+     "note": "Brush contact adhesive on board and laminate. Wait until touch-dry.\nLower it on with thin sticks between, pull them out one by one, and roll from the middle.\nTrim it flush. Colour goes on top, backing below, both on the same day.",
+     "do": [
+      {
+       "tool": "brush",
+       "does": "glue",
+       "on": "slab.top",
+       "up": "+z"
+      },
+      {
+       "tool": "brush",
+       "does": "glue",
+       "on": "slab.bottom",
+       "up": "-z"
+      }
+     ]
+    },
+    {
+     "title": "Round the four corners",
+     "note": "Draw round a {tabletop.round_r as length} radius template.\nCut just outside the line, then sand down to it.",
+     "do": {
+      "tool": "jigsaw",
+      "on": "slab.sides",
+      "where": "abs(x) > {tabletop.length / 2 - tabletop.round_r} and abs(y) > {tabletop.depth / 2 - tabletop.round_r}",
+      "in": "sawhorses"
+     }
+    },
+    {
+     "title": "Band and ease the edges",
+     "note": "Brush contact adhesive on band and edge, and wait until both are touch-dry. Press the band on all four sides.\nBend it cold round the corners. Never use a heat gun, iron or flame near this adhesive.\nTrim it flush and take off the sharp corner with a fine file.",
+     "do": {
+      "tool": "file",
+      "on": "slab.sides"
+     }
+    },
+    {
+     "title": "Mark holes and screw places",
+     "note": "Two cable holes from the top face.\nEight platform screws from below.\nMark FRONT on the underside.",
+     "do": {
+      "tool": "ruler",
+      "on": "cable_holes + riser_screws + riser_screws_outer"
+     }
+    },
+    {
+     "title": "Cut the two cable holes",
+     "note": "Use a 60 mm hole saw.\nStop when the centre bit shows below, then finish from the other face.",
+     "do": {
+      "tool": "hole_saw",
+      "on": "cable_holes",
+      "in": "sawhorses"
+     }
+    },
+    {
+     "title": "Drill the platform screw holes",
+     "note": "Drill 4.5 mm right through.\nCountersink on the underside until screw heads sit flush.",
+     "do": [
+      {
+       "tool": "drill",
+       "on": "riser_screws + riser_screws_outer",
+       "in": "sawhorses"
+      },
+      {
+       "tool": "countersink",
+       "on": "riser_screws.countersink + riser_screws_outer.countersink",
+       "in": "sawhorses"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "riser_top.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Glue on the laminate",
+     "note": "Brush contact adhesive on board and laminate. Wait until touch-dry.\nLower it on with thin sticks between, pull them out one by one, and roll from the middle.\nTrim it flush. Colour on top, backing below.",
+     "do": [
+      {
+       "tool": "brush",
+       "does": "glue",
+       "on": "board.top",
+       "up": "+z"
+      },
+      {
+       "tool": "brush",
+       "does": "glue",
+       "on": "board.bottom",
+       "up": "-z"
+      }
+     ]
+    },
+    {
+     "title": "Saw the corners and cable notch",
+     "note": "The notch goes at the middle of the back edge.\nClamp it down. Sand the notch smooth, since cables rub there, and seal it.",
+     "do": {
+      "tool": "jigsaw",
+      "on": "board.sides",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "Drill eight blind dowel holes",
+     "note": "On the underside, 8 mm wide, only 12 mm deep. Set a depth stop.",
+     "do": [
+      {
+       "tool": "ruler",
+       "on": "dowel_holes + dowel_holes_outer",
+       "up": "-z"
+      },
+      {
+       "tool": "drill",
+       "on": "dowel_holes + dowel_holes_outer",
+       "in": "clamps",
+       "up": "-z"
+      }
+     ]
+    },
+    {
+     "title": "Band and ease the edges",
+     "note": "Band all the edges that show, but not the notch.",
+     "do": {
+      "tool": "file",
+      "on": "board.sides"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "riser_plate.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Mark the taper and holes on four leg plates",
+     "note": "{riser_plate.wide as length} wide at the top, {riser_plate.narrow as length} at the bottom.",
+     "do": {
+      "tool": "ruler",
+      "on": "board.sides + dowel_holes + pilots"
+     }
+    },
+    {
+     "title": "Saw the two slopes",
+     "note": "Clamp the plate down and keep both hands behind the blade.",
+     "do": {
+      "tool": "jigsaw",
+      "on": "board.left + board.right",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "Glue on the laminate",
+     "note": "Laminate only the outer face of each plate. The inner face stays bare for wood glue.\nTrim it flush, then band both slopes.",
+     "do": [
+      {
+       "tool": "brush",
+       "does": "glue",
+       "on": "board.front",
+       "up": "-y"
+      },
+      {
+       "tool": "brush",
+       "does": "glue",
+       "on": "board.back",
+       "up": "+y"
+      }
+     ]
+    },
+    {
+     "title": "Drill dowel and pilot holes",
+     "note": "Top edge: 8 mm, 25 mm deep.\nBottom edge: 3 mm, 32 mm deep.\nTape on the bit marks the depth.",
+     "do": [
+      {
+       "tool": "drill",
+       "on": "dowel_holes",
+       "in": "vise",
+       "up": "+z"
+      },
+      {
+       "tool": "drill",
+       "on": "pilots",
+       "in": "vise",
+       "up": "-z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "riser_web.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Glue on the laminate",
+     "note": "Laminate both sides. Keep the ends and edges bare for wood glue.",
+     "do": [
+      {
+       "tool": "brush",
+       "does": "glue",
+       "on": "board.left",
+       "up": "-x"
+      },
+      {
+       "tool": "brush",
+       "does": "glue",
+       "on": "board.right",
+       "up": "+x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drawer_front.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Glue on the laminate",
+     "note": "Brush contact adhesive on board and laminate. Wait until touch-dry.\nLower it on with thin sticks between, pull them out one by one, and roll from the middle.\nTrim it flush. Colour outside, backing inside.",
+     "do": [
+      {
+       "tool": "brush",
+       "does": "glue",
+       "on": "board.front",
+       "up": "-y"
+      },
+      {
+       "tool": "brush",
+       "does": "glue",
+       "on": "board.back",
+       "up": "+y"
+      }
+     ]
+    },
+    {
+     "title": "Saw the finger scoop",
+     "note": "It is {drawer_front.pull as length} wide, at the middle of the top edge, and serves as the handle.\nClamp the front flat. Saw the curve and sand it smooth.",
+     "do": {
+      "tool": "jigsaw",
+      "on": "board.sides",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "Band the edges and seal the scoop",
+     "note": "Band the straight edges. Brush clear sealer inside the scoop.",
+     "do": {
+      "tool": "brush",
+      "on": "board.sides"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "case_hanger.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Mark fourteen screw holes on each case top board",
+     "note": "Eight are countersunk from below, and hold the case to the desk.\nSix are countersunk from above, and hold the case sides.",
+     "do": {
+      "tool": "ruler",
+      "on": "up_screws + side_screws"
+     }
+    },
+    {
+     "title": "Drill and countersink the case top boards",
+     "note": "Drill 4.5 mm holes.\nCountersink each group on its own face, just flush. Deeper lets a screw reach too far.",
+     "do": [
+      {
+       "tool": "drill",
+       "on": "up_screws + side_screws",
+       "in": "clamps"
+      },
+      {
+       "tool": "countersink",
+       "on": "side_screws.countersink",
+       "in": "clamps"
+      },
+      {
+       "tool": "countersink",
+       "on": "up_screws.countersink",
+       "in": "clamps",
+       "up": "-z"
+      }
+     ]
+    },
+    {
+     "title": "Seal the pieces",
+     "note": "Two coats of clear sealer.",
+     "do": {
+      "tool": "brush",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "case_side.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Mark and drill the case side pilot holes",
+     "note": "Three in the top edge, 3 mm wide and 30 mm deep.",
+     "do": [
+      {
+       "tool": "ruler",
+       "on": "pilots",
+       "up": "+z"
+      },
+      {
+       "tool": "drill",
+       "on": "pilots",
+       "in": "vise",
+       "up": "+z"
+      }
+     ]
+    },
+    {
+     "title": "Round the lower edges",
+     "note": "These are above the knees, so leave nothing sharp.",
+     "do": {
+      "tool": "sanding_block",
+      "on": "soft"
+     }
+    },
+    {
+     "title": "Seal the pieces",
+     "note": "Two coats of clear sealer.",
+     "do": {
+      "tool": "brush",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "case_back.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Round the lower edges",
+     "note": "Just like the case sides.",
+     "do": {
+      "tool": "sanding_block",
+      "on": "soft"
+     }
+    },
+    {
+     "title": "Seal the pieces",
+     "note": "Two coats of clear sealer.",
+     "do": {
+      "tool": "brush",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drawer_side.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Drill and countersink the drawer sides",
+     "note": "Six 4.5 mm holes, countersunk outside until heads sit flush. The slide passes over them.\nMake two left sides and two right sides.",
+     "do": [
+      {
+       "tool": "ruler",
+       "on": "end_screws + floor_screws",
+       "up": "-x"
+      },
+      {
+       "tool": "drill",
+       "on": "end_screws + floor_screws",
+       "in": "clamps",
+       "up": "-x"
+      },
+      {
+       "tool": "countersink",
+       "on": "end_screws.countersink + floor_screws.countersink",
+       "in": "clamps",
+       "up": "-x"
+      }
+     ]
+    },
+    {
+     "title": "Ease the top edges",
+     "note": "Sand all the top edges smooth.",
+     "do": {
+      "tool": "sanding_block",
+      "on": "soft"
+     }
+    },
+    {
+     "title": "Seal the pieces",
+     "note": "Two coats of clear sealer. Keep it off the places that take glue.",
+     "do": {
+      "tool": "brush",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drawer_end.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Drill the two inner fronts",
+     "note": "Four 4.5 mm holes in each, for the drawer front screws. The two backs stay plain.",
+     "do": [
+      {
+       "tool": "ruler",
+       "on": "holes"
+      },
+      {
+       "tool": "drill",
+       "on": "holes",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "Seal the pieces",
+     "note": "Two coats. Keep it off the ends.",
+     "do": {
+      "tool": "brush",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drawer_back.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Seal the pieces",
+     "note": "Two coats. Keep it off the ends.",
+     "do": {
+      "tool": "brush",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drawer_floor.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Seal the pieces",
+     "note": "Two coats on both faces. Keep it off the edges, which take glue.",
+     "do": {
+      "tool": "brush",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cable_tray.part"
+   ],
+   "inputs": [
+    "method = Laser and bend"
+   ],
+   "steps": [
+    {
+     "title": "Laser-cut the tray blank",
+     "note": "Send a metal shop the file, or buy a similar steel under-desk tray, at most {cable_tray.wide + 40 mm as length} front to back.\nIt needs {cable_tray.deep as length} of height, so the strip can stand on edge.",
+     "do": {
+      "tool": "laser_cutter"
+     }
+    },
+    {
+     "title": "Bend the tray",
+     "note": "Four bends make a channel with two screw flanges.\nThe wall with the big window is the front.",
+     "do": {
+      "tool": "press_brake"
+     }
+    },
+    {
+     "title": "Powder-coat it black",
+     "note": "Have every cut edge smoothed first, since cables rest on them.",
+     "do": {
+      "tool": "spray_booth",
+      "on": "all"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Glue up the two platform legs",
+   "note": "Drill two 8 mm dowel holes in each front joint: 10 mm deep in the front plate, 27 mm in the web.\nGlue and clamp front plate, web and back plate.\nAdd two 4 × 40 mm screws through each back plate.\nCheck with a square.",
+   "moves": [
+    {
+     "add": "riser.webs[0]",
+     "on": "riser.plates[0]",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "riser.plates[2]",
+     "on": "riser.webs[0]",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "riser.webs[1]",
+     "on": "riser.plates[1]",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "riser.plates[3]",
+     "on": "riser.webs[1]",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fit the platform top on its legs",
+   "note": "Lay the platform top face down on a blanket.\nTap glued dowels into both legs, glue the top edges, and press the legs on.\nCable notch faces the back.\nClamp for a few hours.",
+   "moves": [
+    {
+     "on": "riser.board",
+     "up": "-z"
+    },
+    {
+     "add": "riser.dowels[0]",
+     "on": "riser.plates[2]",
+     "from": "+z",
+     "by": "press",
+     "with": "mallet",
+     "glue": true
+    },
+    {
+     "add": "riser.dowels[1]",
+     "on": "riser.plates[3]",
+     "from": "+z",
+     "by": "press",
+     "with": "mallet",
+     "glue": true
+    },
+    {
+     "add": "riser.dowels[2]",
+     "on": "riser.plates[0]",
+     "from": "+z",
+     "by": "press",
+     "with": "mallet",
+     "glue": true
+    },
+    {
+     "add": "riser.dowels[3]",
+     "on": "riser.plates[1]",
+     "from": "+z",
+     "by": "press",
+     "with": "mallet",
+     "glue": true
+    },
+    {
+     "add": "riser.dowels[4]",
+     "on": "riser.plates[2]",
+     "from": "+z",
+     "by": "press",
+     "with": "mallet",
+     "glue": true
+    },
+    {
+     "add": "riser.dowels[5]",
+     "on": "riser.plates[3]",
+     "from": "+z",
+     "by": "press",
+     "with": "mallet",
+     "glue": true
+    },
+    {
+     "add": "riser.dowels[6]",
+     "on": "riser.plates[0]",
+     "from": "+z",
+     "by": "press",
+     "with": "mallet",
+     "glue": true
+    },
+    {
+     "add": "riser.dowels[7]",
+     "on": "riser.plates[1]",
+     "from": "+z",
+     "by": "press",
+     "with": "mallet",
+     "glue": true
+    },
+    {
+     "add": "riser.plates[0]",
+     "on": "riser.board",
+     "from": "-z",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "riser.plates[1]",
+     "on": "riser.board",
+     "from": "-z",
+     "by": "press",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Press the cable rings into the desk top",
+   "note": "Do this before the platform goes on, since it covers them.\nA drop of glue holds each one.",
+   "moves": [
+    {
+     "on": "top",
+     "up": "+z"
+    },
+    {
+     "add": "grommets",
+     "on": "top",
+     "from": "+z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Screw the platform to the desk top",
+   "note": "Rest the desk top face up on trestles.\nPlatform centre is {tabletop.depth / 2 - tabletop.riser_y as length} from the back edge.\nClamp it, then drive eight 4 × 50 mm screws up from below. No glue holds on laminate.\nDo this now: the frame will cover some of these holes.",
+   "mark": {
+    "parts": [
+     "riser.plates"
+    ],
+    "on": "top",
+    "from": "+z"
+   },
+   "moves": [
+    {
+     "add": "riser",
+     "on": "top",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Build both drawer cases",
+   "note": "Screw the top board to the two sides with 4 × 45 mm screws.\nGlue in the back, flush at the rear, with two 4 × 40 mm screws through each side.\nThe opening must be {case_back.width as length} wide, front and back.",
+   "moves": [
+    {
+     "add": [
+      "case_left_box.left_side",
+      "case_left_box.right_side"
+     ],
+     "on": "case_left_box.hanger",
+     "from": "-z",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": [
+      "case_right_box.left_side",
+      "case_right_box.right_side"
+     ],
+     "on": "case_right_box.hanger",
+     "from": "-z",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "case_left_box.back",
+     "on": "case_left_box.hanger",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "case_right_box.back",
+     "on": "case_right_box.hanger",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue up both drawer boxes",
+   "note": "Set the floor level with the bottom edges, between the sides and ends. No groove is needed.\nGlue every joint. Pilot 3 mm, then drive twelve 4 × 40 mm screws in each drawer, heads flush.\nMeasure both diagonals. They must match.",
+   "moves": [
+    {
+     "add": [
+      "drawer_left_box.inner_front",
+      "drawer_left_box.inner_back"
+     ],
+     "on": "drawer_left_box.side_l",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "drawer_left_box.bottom",
+     "on": "drawer_left_box.side_l",
+     "from": "+x"
+    },
+    {
+     "add": "drawer_left_box.side_r",
+     "on": "drawer_left_box.inner_front",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": [
+      "drawer_right_box.inner_front",
+      "drawer_right_box.inner_back"
+     ],
+     "on": "drawer_right_box.side_l",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "drawer_right_box.bottom",
+     "on": "drawer_right_box.side_l",
+     "from": "+x"
+    },
+    {
+     "add": "drawer_right_box.side_r",
+     "on": "drawer_right_box.inner_front",
+     "from": "+x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Screw the slides to the cases",
+   "note": "Pull each slide apart at its lever.\nOuter part goes on the case side, level, with its centre {51 mm as length} below the desk top's underside.\nUse three 3.5 × 12 mm screws each. Longer ones would poke through the drawer.",
+   "moves": [
+    {
+     "add": "case_left_box.slide_l",
+     "on": "case_left_box.left_side",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "case_left_box.slide_r",
+     "on": "case_left_box.right_side",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "mid_left[0]",
+     "on": "case_left_box.slide_l",
+     "from": "-y"
+    },
+    {
+     "add": "mid_left[1]",
+     "on": "case_left_box.slide_r",
+     "from": "-y"
+    },
+    {
+     "add": "case_right_box.slide_l",
+     "on": "case_right_box.left_side",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "case_right_box.slide_r",
+     "on": "case_right_box.right_side",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "mid_right[0]",
+     "on": "case_right_box.slide_l",
+     "from": "-y"
+    },
+    {
+     "add": "mid_right[1]",
+     "on": "case_right_box.slide_r",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Screw the slides to the drawers",
+   "note": "Centre of the slide is {34 mm as length} up from the bottom of the drawer side.\nKeep its front end 1 mm behind the front of the drawer box.",
+   "moves": [
+    {
+     "add": [
+      "drawer_left_box.slide_l"
+     ],
+     "on": "drawer_left_box.side_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "drawer_right_box.slide_l"
+     ],
+     "on": "drawer_right_box.side_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "drawer_left_box.slide_r"
+     ],
+     "on": "drawer_left_box.side_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "drawer_right_box.slide_r"
+     ],
+     "on": "drawer_right_box.side_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Turn the desk top face down",
+   "note": "Two people. Rest it on padded blocks at least {riser_plate.height + riser_top.thick + 20 mm as length} high.\nThe platform hangs clear between them and carries no weight.",
+   "moves": [
+    {
+     "on": "top",
+     "up": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Hang the drawer cases",
+   "note": "Front of each case is {tabletop.drawer_set as length} behind the front edge.\nCentre is {tabletop.drawer_x as length} from the middle of the desk.\nPilot 3 mm, only 10 mm deep. Drive eight 4 × 30 mm screws in each, by hand at the end.",
+   "mark": {
+    "parts": [
+     "case_left_box.hanger",
+     "case_right_box.hanger"
+    ],
+    "on": "top",
+    "from": "-z"
+   },
+   "moves": [
+    {
+     "add": [
+      "case_left_box",
+      "case_right_box"
+     ],
+     "on": "top",
+     "from": "-z",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "Assemble and fix the metal frame",
+   "note": "Build it by its own manual, {lift_frame.width as length} wide over the side brackets.\nCentre it left to right, {main.setback as length} behind the desk's middle.\nPack the gap between both rails and the desk top with six hard pads, spread evenly. Without them the middle can sag.\nPilot 3.5 mm, only 12 mm deep. Drive eight 5 × 20 mm screws with washers.",
+   "moves": [
+    {
+     "add": "rail_pads",
+     "on": "top",
+     "from": "-z"
+    },
+    {
+     "add": "lift_frame",
+     "on": "top",
+     "from": "-z",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": [
+      "foot_l",
+      "foot_r"
+     ],
+     "on": "lift_frame",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Fix the control box and height buttons",
+   "note": "Control box goes behind the right column, clear of the tray.\nButtons go under the front edge, just right of centre.\nNo screw may go more than 15 mm into the wood.\nPlug in both motor leads.",
+   "moves": [
+    {
+     "add": "control",
+     "on": "top",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "keypad",
+     "on": "top",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Load the cable tray on the bench",
+   "note": "Stand the strip on its long edge against the solid rear wall, sockets facing the big window.\nNumber the sockets 1 to 6 from the left, seen from the front. Leave 2 empty. Leave 4 and 5 empty too: they sit under the right cable hole.\nSeat three plugs first: laptop charger in 1, monitor in 3, control box in 6.\nPut a tie round the strip through each pair of small slots. Tie the charger down.\nPlugs have about {cable_tray.wide - 40 mm as length} of room.",
+   "moves": [
+    {
+     "on": "tray",
+     "up": "+z"
+    },
+    {
+     "add": "strip",
+     "on": "tray",
+     "from": "-x"
+    },
+    {
+     "add": "laptop_brick",
+     "on": "tray",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the cable tray",
+   "note": "Two people: one holds the loaded tray, one drives eight 4 × 16 mm screws.\nIt goes behind the frame rails, at the middle, window to the front.\nLater, reach the sockets from the front, under the rail.",
+   "mark": {
+    "parts": [
+     "tray"
+    ],
+    "on": "top",
+    "from": "-z"
+   },
+   "moves": [
+    {
+     "add": "tray",
+     "on": "top",
+     "from": "-z",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the two mains lead clamps",
+   "note": "They go under the back edge, right of the tray, centred about 40 to 50 mm in from it.\nMeasure the strip's own lead and buy clamps to suit: they must grip it without crushing it.\nTwo 3.5 × 16 mm screws each. No screw may go more than 15 mm into the wood.\nLeave them loose until the wall lead is in.",
+   "moves": [
+    {
+     "add": "lead_clamps",
+     "on": "top",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Stand the desk up",
+   "note": "Two or three people. Lift by the frame, not by the platform or drawer cases.\nKeep the feet off the tile edge as it tips.\nTurn the foot pads until it stands level.",
+   "moves": [
+    {
+     "on": "foot_l",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Slide in the drawers",
+   "note": "Push each drawer in slowly until both slides click.\nIt should run freely. If it binds, loosen the slide screws and set again.",
+   "moves": [
+    {
+     "add": "drawer_left_box.side_l",
+     "on": "mid_left",
+     "from": "-y"
+    },
+    {
+     "add": "drawer_right_box.side_l",
+     "on": "mid_right",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the drawer fronts last",
+   "note": "Close the drawers. Hold each front with 3 mm packing under the desk top.\nLine up both fronts, clamp, then drive four 4 × 30 mm screws from inside each drawer.",
+   "moves": [
+    {
+     "add": "drawer_left_box.front",
+     "on": "drawer_left_box.inner_front",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "drawer_right_box.front",
+     "on": "drawer_right_box.inner_front",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "Put the monitor and laptop in place",
+   "note": "Monitor foot goes over the middle of the platform, fully on it.\nMeasure a new monitor's foot first. If it is deeper than {riser_top.depth as length}, make the platform deeper or use a 100 × 100 mm screen arm.\nStrap the 39 inch screen's stand to the platform, so that a pull cannot easily tip it.",
+   "moves": [
+    {
+     "add": "screen",
+     "on": "riser.board",
+     "from": "+z"
+    },
+    {
+     "add": "laptop",
+     "on": "top",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Run the monitor cables",
+   "note": "Down through the notch in the platform, or behind it if the monitor's foot covers the notch, then the right cable hole.\nIts power plug is already in socket 3, so feed the other end up to the monitor.\nLet each cable dip below its plug before it goes in, so that drips fall off it.\nThe picture cable comes back up the left hole to the laptop.\nA big screen may have its own power brick. If it does not fit in the tray, strap it to a frame rail, which rises with the desk.",
+   "wires": [
+    {
+     "color": "black",
+     "d": "7 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "screen",
+      "60 mm",
+      "7.5 mm",
+      "190 mm"
+     ],
+     "to": [
+      "strip",
+      "-12 mm",
+      0,
+      "38 mm"
+     ],
+     "via": [
+      [
+       "riser.board",
+       "14 mm",
+       "131 mm",
+       "9 mm"
+      ],
+      [
+       "grommets[1]",
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "color": "blue",
+     "d": "6 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "screen",
+      "-60 mm",
+      "7.5 mm",
+      "190 mm"
+     ],
+     "to": [
+      "laptop",
+      "-156 mm",
+      "75 mm",
+      "5 mm"
+     ],
+     "via": [
+      [
+       "riser.board",
+       "-14 mm",
+       "131 mm",
+       "9 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Run the laptop charger",
+   "note": "The charger stays in the tray, already plugged in.\nIts thin lead comes up the left hole and along the desk to the laptop.",
+   "wires": [
+    {
+     "color": "white",
+     "d": "4 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "laptop_brick",
+      0,
+      "39 mm",
+      "14 mm"
+     ],
+     "to": [
+      "laptop",
+      "-156 mm",
+      "45 mm",
+      "5 mm"
+     ],
+     "via": [
+      [
+       "grommets[0]",
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "color": "gray",
+     "d": "6 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "strip",
+      "-130 mm",
+      0,
+      "38 mm"
+     ],
+     "to": [
+      "laptop_brick",
+      0,
+      "-39 mm",
+      "14 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Connect the desk and the wall",
+   "note": "Raise the desk fully. Measure from the last clamp to the wall socket, and leave that length plus 100 mm.\nTighten both clamps. Fold the rest loosely and tie it in the tray.\nLower the desk. The lead must dip below its socket, but not touch the floor. If it does, use a higher socket.\nUse an earthed socket. Never join or shorten a mains lead.",
+   "wires": [
+    {
+     "color": "green",
+     "d": "6 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "control",
+      "-110 mm",
+      0,
+      "-20 mm"
+     ],
+     "to": [
+      "strip",
+      "165 mm",
+      0,
+      "38 mm"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "8 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "strip",
+      "200 mm",
+      0,
+      "20 mm"
+     ],
+     "to": [
+      "700 mm",
+      "370 mm",
+      "300 mm"
+     ],
+     "via": [
+      [
+       "lead_clamps[0]",
+       0,
+       0,
+       "-7.5 mm"
+      ],
+      [
+       "lead_clamps[1]",
+       0,
+       0,
+       "-7.5 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Have an electrician check the wiring",
+   "note": "A qualified electrician should check the finished wiring, the earth and the socket before the first power-on.\nAsk if the metal frame and tray need their own earth."
+  },
+  {
+   "title": "Test it, then set the height buttons",
+   "note": "Close the drawers, look underneath, and clear people, children and pets away. Do that before every move.\nReset the frame by its manual, then run it slowly up and down, watching the cables.\nTurn on the anti-collision stop. Test it: lower a drawer onto a strong cardboard box. If the desk does not stop and back off, do not use it.\nAt full height, keep 50 mm clear from the platform and rear edge to the wall and pinboard.\nTighten the frame screws again after a week."
+  },
+  {
+   "title": "Use it with care every day",
+   "note": "Lock the buttons after each move. If they only work while held, switch off at the wall socket when you leave the desk.\nDo not sit on the front edge.\nDo not lean on an open drawer or let a child hang on one: the desk could tip.\nNo charger inside a closed drawer: it can overheat.\nKeep drinks away from the cable holes."
+  }
+ ]
+}

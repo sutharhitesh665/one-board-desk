@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One-board desk</title>
+<meta name="claude:search" content="Open design project page for a height-adjustable desk whose top, drawers and monitor platform are all cut from one 8 by 4 foot plywood sheet. A large live 3D room shows the desk, with a full-screen view. Visitors pick a size and colour, see the cutting layout, see build costs and copy a spec for a carpenter. Also a DIY standing desk plan.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121211);--ink:light-dark(#161615,#f3f2ef);--mut:light-dark(#6b6a66,#a5a39d);--line:light-dark(#e4e3df,#30302d);--soft:light-dark(#ecebe8,#1d1d1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{font-weight:500;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}h1{font-size:clamp(38px,6vw,68px)}h2{font-size:clamp(28px,3.4vw,40px)}
+p,dd,dt{max-width:56ch}.mut{color:var(--mut)}.w{padding-inline:max(4vw,20px)}
+main>section{padding-block:clamp(64px,9vw,128px)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cta{min-height:48px;padding:0 24px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:500}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-block:16px;display:flex;flex-wrap:wrap;gap:2px 32px;justify-content:space-between;align-items:baseline}header h1{font-size:24px;letter-spacing:-.02em}header p{font-size:15px}
+#stage{position:relative;height:calc(100svh - 116px);min-height:440px;max-height:1000px;background:var(--bg)}
+#live{position:absolute;inset:0}#live a{position:absolute;inset:0;color:#161615}#live img{width:100%;height:100%;object-fit:cover;display:block}#live span{position:absolute;left:20px;bottom:20px;background:#fff;padding:10px 18px;border-radius:99px;font-weight:500}
+#full{position:absolute;right:16px;bottom:60px;z-index:2;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#161615;font-size:15px;font-weight:500}
+#acts{max-width:none;font-size:15px;padding-top:16px}
+#stage.fs{position:fixed;inset:0;z-index:50;height:100dvh;min-height:0}
+</style>
+<header class="w"><h1>One board. One complete desk.</h1><p class="mut">Open design for a height-adjustable desk.</p></header>
+<main>
+<div id="stage"><div id="live" title="The desk in 3D"><a href="https://claude.ai/artifact/3LpeFkuakosAQ4hDSGyLZJ"><img src="desk.webp" alt="The walnut desk with its monitor platform and two drawers"><span>Open in 3D</span></a></div><button id="full">Full screen</button></div>
+<p class="w mut" id="acts">Use the panels on the wall to set the height and colour. Switch to the room, or take the desk apart.</p>
+
+<style>
+#pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+#pick .l{display:grid;gap:36px}.k{font-size:15px;color:var(--mut);margin-bottom:12px}
+.opt{display:flex;flex-wrap:wrap;gap:8px}.opt button{min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:99px;display:flex;align-items:center;gap:10px}.opt button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.opt i{width:18px;height:18px;border-radius:50%;border:1px solid #0002;margin-left:-4px}
+#fim{width:100%;height:auto;display:block;border-radius:4px}
+@media(max-width:760px){#pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="pick" class="w"><div class="l"><h2>Make it yours</h2>
+<div><div class="k">Size, mm</div><div class="opt" id="size" role="group" aria-label="Size"></div></div>
+<div><div class="k">Colour</div><div class="opt" id="col" role="group" aria-label="Colour"></div></div>
+<div><button class="cta" id="copy">Copy the spec</button><p id="said" class="mut" role="status" style="font-size:15px;margin-top:12px;white-space:pre-line">Everything below follows your choice. The 3D view shows 1500 × 700.</p></div></div>
+<img id="fim" src="fin0.webp" width="860" height="600" alt=""></section>
+
+<style>
+#sheet{width:100%;height:auto;display:block;margin-block:clamp(28px,4vw,48px) 16px}#sheet .s{fill:var(--soft)}#sheet .p{fill:var(--bg);stroke:var(--ink);stroke-width:3}#sheet .m{fill:var(--ink)}#sheet text{font:500 36px "Instrument Sans",sans-serif;text-anchor:middle;fill:var(--ink)}#sheet .n{fill:var(--bg)}
+@media(max-width:700px){#sheet text{font-size:58px}}
+</style>
+<section class="w" style="border-top:1px solid var(--line)"><h2>One 8 × 4 ft sheet makes all of it</h2>
+<svg id="sheet" viewBox="0 0 2440 1220" role="img" aria-label="The desk's pieces laid out on one sheet"></svg><p class="mut" id="use"></p></section>
+
+<style>
+#take{border-top:1px solid var(--line)}#take .hd{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.line{min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:99px;font-weight:500}.line:hover,#views button:hover span{border-color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+#views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#views button{padding:0;text-align:left;min-height:44px}#take img{width:100%;height:auto;display:block;border-radius:4px;background:var(--soft)}#views span{display:block;padding-top:8px;font-size:15px;color:var(--mut)}
+.pair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(48px,6vw,88px);align-items:center}.pair>div{display:grid;gap:14px;justify-items:start}.pair h3{margin:0;font-weight:500;font-size:22px;letter-spacing:-.02em}.pair .sp{height:20px}
+@media(max-width:760px){#views{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="take" class="w"><div class="hd"><h2>Take the files</h2><button class="line" id="all">Download all four</button></div>
+<div id="views"></div>
+<div class="pair"><img id="xim" src="files/exploded-1-0.jpg" width="2400" height="1600" loading="lazy" alt="Exploded view with every part numbered"><div><h3>Exploded view</h3><p class="mut">Every part numbered, 1 to 11. Bought parts are A to D.</p><button class="line" id="xdl">Download image</button><div class="sp"></div><h3>Carpenter PDF</h3><p class="mut">Eight pages, mostly drawings. Same part numbers.</p><button class="cta" id="pdl">Download PDF</button></div></div>
+<p id="note" class="mut" role="status" style="font-size:15px;margin-top:20px;min-height:1.5em"></p></section>
+
+<style>
+#cost{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px clamp(32px,6vw,96px)}#cost .t dt,#cost .t dd{color:var(--ink);font-weight:500;font-size:21px}
+dl{margin:0;border-top:1px solid var(--line)}dl div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}dt{color:var(--mut)}dd{margin:0;text-align:right}
+@media(max-width:760px){#cost{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="cost" class="w"><h2>What it costs to build</h2><div><dl>
+<div><dt>Steel frame, dual motor</dt><dd>₹15,900 to 24,500</dd></div><div><dt>Plywood and laminate</dt><dd>₹3,000 to 6,000</dd></div><div><dt>Hardware and carpenter</dt><dd>₹5,000 to 8,000</dd></div><div class="t"><dt>Total</dt><dd>₹23,900 to 38,500</dd></div></dl>
+<p class="mut" style="font-size:15px;margin-top:16px">Rough figures for the 1500 mm desk. Frame, board and laminate come from Indian listings in December 2026. Hardware and labour are a guess.</p></div></section>
+
+<style>
+#how{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px clamp(32px,6vw,96px)}#how ol{margin:0;padding:0;list-style:none}#how li{padding:0 0 22px}#how li+li{border-top:1px solid var(--line);padding-top:22px}#how li b{display:block;font-weight:500;font-size:21px;letter-spacing:-.01em}
+#how dl{border-top:0}#how li:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:760px){#how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="how" class="w"><h2>How to build it</h2><div><ol>
+<li><b>Buy the frame</b><span class="mut">Feet at least 600 mm, 100 kg limit, anti-collision stop, locking buttons.</span></li>
+<li><b>Cut the board</b><span class="mut">After measuring the frame. Then laminate and band the edges.</span></li>
+<li><b>Assemble and wire</b><span class="mut">Have an electrician check it before you switch on.</span></li></ol>
+<dl><div><dt>Desktop</dt><dd id="dt"></dd></div><div><dt>Height, depends on frame</dt><dd>745 to 1235 mm</dd></div><div><dt>Inside each drawer</dt><dd id="dr"></dd></div><div><dt>Board</dt><dd>18 mm BWR plywood</dd></div><div><dt>Finish</dt><dd>1 mm laminate (Sunmica)</dd></div></dl></div></section>
+</main>
+<style>
+footer{border-top:1px solid var(--line);padding-block:clamp(40px,5vw,64px);display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:end}footer b{font-weight:500;font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;line-height:1.1}footer nav{display:flex;gap:20px}footer a{color:inherit;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<footer class="w"><div><p class="mut" style="font-size:15px;margin-bottom:6px">Designed by</p><b>Hitesh Suthar</b><nav id="links"></nav></div><p class="mut" style="font-size:15px;max-width:44ch">A design, not yet built or tested. Have someone qualified check it before use. If you build one, share what you learned.<br><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use it, change it, sell it. Just credit Hitesh Suthar.</p></footer>
+<script src="page.js"></script>
+<script type="module" src="live.js"></script>
+</body></html>

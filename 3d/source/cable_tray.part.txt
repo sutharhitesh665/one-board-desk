@@ -1,0 +1,37 @@
+partdown 3
+part "Cable tray" {
+  material "1018 steel"
+  color "#2a2b2e"
+  made by laser then bend then coat
+  or bought
+
+  param size: count = 1 in 0..3 "Size, set in the desk"
+  let length = [500 mm, 600 mm, 600 mm, 600 mm][size]
+  let deep = 120 mm
+  let wide = 150 mm
+  let sheet = 1.5 mm
+  // A folded channel holds the power strip and adapters, so they ride up with the desk
+  sketch profile on yz(-length / 2) {
+    channel = stroke([[-wide / 2 - 20 mm, -sheet / 2], [-wide / 2, -sheet / 2], [-wide / 2, -deep], [wide / 2, -deep], [wide / 2, -sheet / 2], [wide / 2 + 20 mm, -sheet / 2]], width: sheet)
+  }
+  channel = extrude(profile, length)
+  // Open window at the front, low enough to reach in under the frame rail
+  sketch window_plan on xz(wide / 2 + 5 mm) { window = rect(length - 80 mm, deep - 35 mm, center: [0, -deep / 2 - 2.5 mm], corner: 12 mm) }
+  window = cut(window_plan, depth: 20 mm)
+  // Slots let warm air out below
+  sketch vent_plan on xy(-deep - 10 mm) { vents = repeat(slot(from: [0, -45 mm], to: [0, 45 mm], width: 8 mm), at: row(from: [-length / 2 + 40 mm, 0], to: [length / 2 - 40 mm, 0], count: 14)) }
+  vents = cut(vent_plan, from: -20 mm, depth: 25 mm)
+  screws = hole(channel.top, at: mirrored([[length / 2 - 25 mm, wide / 2 + 11 mm], [60 mm, wide / 2 + 11 mm]], across: both), d: 5 mm)
+  // Two straps go round the power strip through these, so pulling a plug should not tip it
+  let strap_l = [-53 mm, -39 mm, -39 mm, -39 mm][size]
+  let strap_r = [183.5 mm, 197.5 mm, 197.5 mm, 197.5 mm][size]
+  sketch strap_floor_plan on xy(-deep - 10 mm) { straps = repeat(rect(20 mm, 6 mm, corner: 2 mm), at: [[strap_l, 31 mm], [strap_r, 31 mm]]) }
+  strap_floor = cut(strap_floor_plan, from: -20 mm, depth: 25 mm)
+  sketch strap_rear_plan on xz(-wide / 2 - 5 mm) { straps = repeat(rect(20 mm, 6 mm, corner: 2 mm), at: [[strap_l, -deep + 65 mm], [strap_r, -deep + 65 mm]]) }
+  strap_rear = cut(strap_rear_plan, from: -20 mm, depth: 25 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The strip stands on edge here, with its sockets facing the front
+  frame rear = place(origin: [0, wide / 2 - sheet / 2, -deep + sheet / 2 + 29 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame floor = place(origin: [0, 0, -deep + sheet / 2], z: [0, 0, 1], x: [1, 0, 0])
+
+}

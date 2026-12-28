@@ -1,0 +1,80 @@
+partdown 3
+part "Desk top" {
+  material "BWR plywood" (density: 650 kg/m3, modulus: 5.5 GPa, yield: 15 MPa, ultimate: 30 MPa)
+  color "#75503a"
+  made by saw then drill then glue
+  or made by cnc_router then glue
+  param size: count = 1 in 0..3 "Size, set in the desk"
+  param finish: count = 0 in 0..3 "Colour, set in the desk"
+  // 18 mm board with 1 mm laminate glued on both faces, so it stays flat
+  let length = [1200 mm, 1500 mm, 1600 mm, 1800 mm][size]
+  let depth = [600 mm, 700 mm, 750 mm, 750 mm][size]
+  let board = 18 mm
+  let laminate = 1 mm
+  let thick = board + 2 * laminate
+  let round_r = 35 mm
+  // Each drawer case is as wide as its front
+  let drawer_w = [320 mm, 426 mm, 426 mm, 426 mm][size]
+  let drawer_x = [321 mm, 383 mm, 383 mm, 383 mm][size]
+  let drawer_set = [21 mm, 33 mm, 33 mm, 33 mm][size]
+  let riser_y = [140 mm, 190 mm, 215 mm, 215 mm][size]
+  let tray_y = [195 mm, 215 mm, 240 mm, 240 mm][size]
+  let leg_x = [230 mm, 270 mm, 310 mm, 350 mm][size]
+  // The slab, laminate included
+  sketch plan on xy { outline = rect(length, depth, corner: round_r) }
+  slab = extrude(plan, thick)
+  // Cables drop here, hidden under the platform. 60 mm lets a plug through.
+  cable_holes = hole(slab.top, at: [[-120 mm, riser_y + 35 mm], [120 mm, riser_y + 35 mm]], d: 60 mm)
+  // Screws come up from below into the platform legs
+  riser_screws = hole(slab.bottom, at: grid(center: [0, -riser_y], count: [2, 2], step: [2 * leg_x - 30 mm, 212 mm]), d: 4.5 mm, countersink_d: 9 mm)
+  riser_screws_outer = hole(slab.bottom, at: grid(center: [0, -riser_y], count: [2, 2], step: [2 * leg_x + 30 mm, 212 mm]), d: 4.5 mm, countersink_d: 9 mm)
+  // Colours: each line paints one face of the chosen laminate, or else the hidden face
+  let hid = [0, 0, 0]
+  let at_top = [0, -100 mm, thick]
+  let at_left = [-length / 2, 0, thick / 2]
+  let at_right = [length / 2, 0, thick / 2]
+  let at_front = [0, -depth / 2, thick / 2]
+  let at_fl = [-(length / 2 - 0.2929 * round_r), -(depth / 2 - 0.2929 * round_r), thick / 2]
+  let at_fr = [(length / 2 - 0.2929 * round_r), -(depth / 2 - 0.2929 * round_r), thick / 2]
+  let at_bl = [-(length / 2 - 0.2929 * round_r), (depth / 2 - 0.2929 * round_r), thick / 2]
+  let at_br = [(length / 2 - 0.2929 * round_r), (depth / 2 - 0.2929 * round_r), thick / 2]
+  let at_back = [0, depth / 2, thick / 2]
+  color slab.near([hid, at_top, hid, hid][finish]) "#ecebe6"
+  color slab.near([hid, at_left, hid, hid][finish]) "#ecebe6"
+  color slab.near([hid, at_right, hid, hid][finish]) "#ecebe6"
+  color slab.near([hid, at_front, hid, hid][finish]) "#ecebe6"
+  color slab.near([hid, at_fl, hid, hid][finish]) "#ecebe6"
+  color slab.near([hid, at_fr, hid, hid][finish]) "#ecebe6"
+  color slab.near([hid, at_bl, hid, hid][finish]) "#ecebe6"
+  color slab.near([hid, at_br, hid, hid][finish]) "#ecebe6"
+  color slab.near([hid, at_back, hid, hid][finish]) "#ecebe6"
+  color slab.near([hid, hid, at_top, hid][finish]) "#26262a"
+  color slab.near([hid, hid, at_left, hid][finish]) "#26262a"
+  color slab.near([hid, hid, at_right, hid][finish]) "#26262a"
+  color slab.near([hid, hid, at_front, hid][finish]) "#26262a"
+  color slab.near([hid, hid, at_fl, hid][finish]) "#26262a"
+  color slab.near([hid, hid, at_fr, hid][finish]) "#26262a"
+  color slab.near([hid, hid, at_bl, hid][finish]) "#26262a"
+  color slab.near([hid, hid, at_br, hid][finish]) "#26262a"
+  color slab.near([hid, hid, at_back, hid][finish]) "#26262a"
+  color slab.near([hid, hid, hid, at_top][finish]) "#8d9093"
+  color slab.near([hid, hid, hid, at_left][finish]) "#8d9093"
+  color slab.near([hid, hid, hid, at_right][finish]) "#8d9093"
+  color slab.near([hid, hid, hid, at_front][finish]) "#8d9093"
+  color slab.near([hid, hid, hid, at_fl][finish]) "#8d9093"
+  color slab.near([hid, hid, hid, at_fr][finish]) "#8d9093"
+  color slab.near([hid, hid, hid, at_bl][finish]) "#8d9093"
+  color slab.near([hid, hid, hid, at_br][finish]) "#8d9093"
+  color slab.near([hid, hid, hid, at_back][finish]) "#8d9093"
+  // Balancing laminate below
+  color slab.bottom "#b9b3a8"
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame case_left = place(origin: [-drawer_x, -depth / 2 + drawer_set, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame case_right = place(origin: [drawer_x, -depth / 2 + drawer_set, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame riser = place(origin: [0, riser_y, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame laptop = place(origin: [0, -depth / 2 + 122 mm, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame tray = place(origin: [0, tray_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame control = place(origin: [[366 mm, 440 mm, 440 mm, 440 mm][size], tray_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame handset = place(origin: [95 mm, -depth / 2 + 6 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame grommets = axis(cable_holes, at: slab.top)
+}

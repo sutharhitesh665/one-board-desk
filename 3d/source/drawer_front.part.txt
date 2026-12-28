@@ -1,0 +1,55 @@
+partdown 3
+part "Drawer front" {
+  material "BWR plywood" (density: 650 kg/m3, modulus: 5.5 GPa, yield: 15 MPa, ultimate: 30 MPa)
+  color "#75503a"
+  made by saw then glue then coat
+  or made by cnc_router then glue then coat
+  param size: count = 1 in 0..3 "Size, set in the desk"
+  param finish: count = 0 in 0..3 "Colour, set in the desk"
+  let width = [320 mm, 426 mm, 426 mm, 426 mm][size]
+  let height = 94 mm
+  // 18 mm board and laminate on both faces
+  let thick = 20 mm
+  let pull = 120 mm
+  // Covers the drawer and the edges of its case
+  sketch plan on xz {
+    face = rect(width, height, center: [0, -height / 2])
+    // The scoop is the handle, so nothing sticks out toward the knees
+    scoop = slot(from: [-pull / 2 + 24 mm, 0], to: [pull / 2 - 24 mm, 0], width: 48 mm)
+    outline = face - scoop
+  }
+  board = extrude(plan, thick)
+  // Colours: each line paints one face of the chosen laminate, or else the hidden face
+  let hid = [0, 0, -height / 2 - 20 mm]
+  let at_face = [0, -thick, -height * 0.7]
+  let at_left = [-width / 2, -thick / 2, -height / 2]
+  let at_right = [width / 2, -thick / 2, -height / 2]
+  let at_under = [0, -thick / 2, -height]
+  let at_topl = [-width / 2 + 20 mm, -thick / 2, 0]
+  let at_topr = [width / 2 - 20 mm, -thick / 2, 0]
+  color board.near([hid, at_face, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_left, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_right, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_under, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_topl, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_topr, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, hid, at_face, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_left, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_right, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_under, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_topl, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_topr, hid][finish]) "#26262a"
+  color board.near([hid, hid, hid, at_face][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_left][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_right][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_under][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_topl][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_topr][finish]) "#8d9093"
+  color board.back "#b9b3a8"
+  // The scoop shows the sealed board
+  color board.near([0, -thick / 2, -24 mm]) "#d3b487"
+  color board.near([53 mm, -thick / 2, -17 mm]) "#d3b487"
+  color board.near([-53 mm, -thick / 2, -17 mm]) "#d3b487"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail = place(origin: [0, 0, 3 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

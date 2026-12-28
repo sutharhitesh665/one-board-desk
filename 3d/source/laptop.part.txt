@@ -1,0 +1,40 @@
+partdown 3
+part "Laptop, 14 inch" {
+  material "6061-T6"
+  color "#77797d"
+  bought
+  designation "Yours"
+  mass 1.6 kg
+
+  let wide = 312.6 mm
+  let deep = 221.2 mm
+  // Base: closed, base and lid together are 15.5 mm
+  sketch plan on xy { base = rect(wide, deep, corner: 14 mm) }
+  base = extrude(plan, 11 mm)
+  soft_base = fillet(edges(base.bottom, base.sides), 3 mm)
+  // Dark well that the keys stand in
+  sketch key_plan on base.top { keys = rect(272 mm, 108 mm, center: [0, 34 mm], corner: 4 mm) }
+  keys = cut(key_plan, depth: 1.2 mm)
+  color keys.floor "#17181a"
+  // Keys, just below the deck
+  sketch cap_plan on keys.floor { caps = repeat(rect(16.4 mm, 15 mm, corner: 2 mm), at: grid(center: [0, 34 mm], count: [14, 6], step: [19.2 mm, 17.6 mm])) }
+  caps = extrude(cap_plan, 0.8 mm)
+  color caps.end "#2c2d30"
+  sketch pad_plan on base.top { pad = rect(130 mm, 80 mm, center: [0, -65 mm], corner: 5 mm) }
+  pad = cut(pad_plan, depth: 0.3 mm)
+  color pad.floor "#85878b"
+  // Lid leans back 20 degrees
+  let s = sin(20 deg)
+  let c = cos(20 deg)
+  frame lid_front = place(origin: [0, 104 mm, 8 mm], z: [0, -c, s], x: [1, 0, 0])
+  sketch lid_plan on lid_front { lid = rect(wide, 217 mm, center: [0, 108.5 mm], corner: 12 mm) }
+  lid = extrude(lid_plan, 4.5 mm)
+  // Screen with a thin dark border
+  sketch glass_plan on lid.end { glass = rect(306 mm, 205 mm, center: [0, 111 mm], corner: 9 mm) }
+  glass = cut(glass_plan, depth: 0.3 mm)
+  color glass.floor "#101113"
+  sketch lit_plan on glass.floor { lit = rect(302 mm, 196 mm, center: [0, 112 mm], corner: 6 mm) }
+  lit = cut(lit_plan, depth: 0.2 mm)
+  color lit.floor "#3b6474"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Drawer slide set" {
+  material "1018 steel"
+  color "#b9bcc0"
+  bought
+  designation "{length:mm} mm full-extension ball-bearing slide, 45 mm high, pair"
+
+  param height = 45 mm in 20..45 mm "Height"
+  param size: count = 1 in 0..3 "Size, set in the desk"
+  let length = [200 mm, 250 mm, 250 mm, 250 mm][size]
+  // rough: a plain bar stands in for each rolled member of the slide
+  sketch plan on yz(-2.1 mm) { outline = rect(length, height, center: [length / 2, 0], corner: 2 mm) }
+  bar = extrude(plan, 4.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  frame rail = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

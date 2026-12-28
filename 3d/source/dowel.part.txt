@@ -1,0 +1,12 @@
+partdown 3
+part "Dowel" {
+  material "Beech" (density: 720 kg/m3)
+  color "#c9a26f"
+  bought
+  designation "8 x 35 mm fluted beech dowel"
+
+  sketch plan on xy { pin = circle(d: 8 mm) }
+  pin = extrude(plan, 35 mm)
+  frame shoulder = place(origin: [0, 0, 24 mm], z: [0, 0, -1])
+
+}

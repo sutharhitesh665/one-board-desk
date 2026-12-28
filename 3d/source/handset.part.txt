@@ -1,0 +1,19 @@
+partdown 3
+part "Height control" {
+  material "ABS"
+  color "#1c1d1f"
+  bought
+  designation ""
+  mass 120 g
+
+  sketch plan on xy { body = rect(120 mm, 50 mm, center: [0, 25 mm], corner: 6 mm) }
+  body = extrude(plan, 22 mm, down: true)
+  soft = fillet(edges(body.bottom, body.sides), 3 mm)
+  sketch key_plan on body.front { keys = repeat(circle(d: 9 mm), at: row(from: [-10 mm, -11 mm], to: [50 mm, -11 mm], count: 5)) }
+  keys = cut(key_plan, depth: 0.8 mm)
+  sketch lcd_plan on body.front { lcd = rect(24 mm, 11 mm, center: [-38 mm, -11 mm], corner: 1 mm) }
+  lcd = cut(lcd_plan, depth: 0.6 mm)
+  color lcd.floor "#9fd6e8"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+}

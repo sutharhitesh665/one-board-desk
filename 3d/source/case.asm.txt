@@ -1,0 +1,21 @@
+partdown 3
+assembly "Drawer case" {
+  // Hangs under the desk top. Origin: middle of its front edge, at the desk's underside.
+  param size: count = 1 in 0..3 "Size, set in the desk"
+  let side_x = [151 mm, 204 mm, 204 mm, 204 mm][size]
+  let slide_x = side_x - 9 mm - 2.2 mm
+  let back_y = [202 mm, 252 mm, 252 mm, 252 mm][size]
+  use hanger = part("case_hanger.part", size: size)
+  use left_side = part("case_side.part", size: size)
+  use right_side = part("case_side.part", size: size)
+  use back = part("case_back.part", size: size)
+  // Carries the order name for the whole pair
+  use slide_l = part("slide_pair.part", size: size)
+  use slide_r = part("slide_bar.part", size: size)
+  joint hang = fixed(world, hanger.seat, same_way: true)
+  joint l = fixed(hanger.seat, left_side.seat, same_way: true, offset_a: place(origin: [-side_x, 0 mm, -18 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint r = fixed(hanger.seat, right_side.seat, same_way: true, offset_a: place(origin: [side_x, 0 mm, -18 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint b = fixed(hanger.seat, back.seat, same_way: true, offset_a: place(origin: [0 mm, back_y, -18 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint sl = fixed(hanger.seat, slide_l.seat, same_way: true, offset_a: place(origin: [-slide_x, 1 mm, -51 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint sr = fixed(hanger.seat, slide_r.seat, same_way: true, offset_a: place(origin: [slide_x, 1 mm, -51 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

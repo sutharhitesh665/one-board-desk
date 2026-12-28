@@ -1,0 +1,71 @@
+partdown 3
+assembly "One-board height-adjustable desk" {
+  // why: these three choices are all that whoever picks a desk needs. The user asked for that.
+  param size: count = 1 in 0..3 "Size (0: 1200 × 600, 1: 1500 × 700, 2: 1600 × 750, 3: 1800 × 750 mm)"
+  param finish: count = 0 in 0..3 "Colour (0: walnut, 1: white, 2: black, 3: grey)"
+  param ultrawide: count = 0 in 0..1 "Screen (0: 27 inch, 1: 39 inch curved)"
+  // The frame sits behind the middle, to leave room for the drawers in front of its rail
+  let setback = [20 mm, 45 mm, 40 mm, 40 mm][size]
+  use foot_l = part("frame_foot.part")
+  use foot_r = part("frame_foot.part")
+  use lift_frame = part("frame_top.part", size: size)
+  use top = part("tabletop.part", size: size, finish: finish)
+  use case_left_box = assembly("case.asm", size: size)
+  use case_right_box = assembly("case.asm", size: size)
+  use drawer_left_box = assembly("drawer.asm", size: size, finish: finish)
+  use drawer_right_box = assembly("drawer.asm", size: size, finish: finish)
+  use mid_left = part("slide_bar.part", height: 35 mm, size: size, copies: 2)
+  use mid_right = part("slide_bar.part", height: 35 mm, size: size, copies: 2)
+  use riser = assembly("riser.asm", size: size, finish: finish)
+  use tray = part("cable_tray.part", size: size)
+  use strip = part("power_strip.part")
+  use laptop_brick = part("laptop_charger.part")
+  use control = part("control_box.part")
+  use keypad = part("handset.part")
+  use lead_clamps = part("cable_clamp.part", copies: 2)
+  use rail_pads = part("rail_pad.part", copies: 6)
+  use grommets = part("grommet.part", copies: 2)
+  use screen = part("monitor.part", wide: ultrawide)
+  use laptop = part("laptop.part")
+  frame left_foot = place(origin: [-lift_frame.column_x, setback, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame right_foot = place(origin: [lift_frame.column_x, setback, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint stand_l = fixed(left_foot, foot_l.floor, same_way: true)
+  joint stand_r = fixed(right_foot, foot_r.floor, same_way: true)
+  // The motors raise everything above the feet by up to 490 mm
+  joint lift = prismatic(foot_l.lift, lift_frame.lift_left, limit: 0..490 mm, at: 0 mm, same_way: true)
+  joint top_on = fixed(lift_frame.top, top.under, same_way: true, offset_a: place(origin: [0, -setback, 0], z: [0, 0, 1], x: [1, 0, 0]))
+
+  joint case_left = fixed(top.case_left, case_left_box.hanger.seat, same_way: true)
+  joint drawer_left = prismatic(case_left_box.hanger.rail, drawer_left_box.front.rail, limit: 0 mm..[200 mm, 250 mm, 250 mm, 250 mm][size], at: 150 mm, same_way: true)
+  joint mid_left_a = prismatic(case_left_box.slide_l.rail, mid_left[0].rail, follows: drawer_left, ratio: 0.5, at: 75 mm, same_way: true, offset_a: place(origin: [4.3 mm, 0 mm, 0 mm], z: [0, 0, 1]))
+  joint mid_left_b = prismatic(case_left_box.slide_r.rail, mid_left[1].rail, follows: drawer_left, ratio: 0.5, at: 75 mm, same_way: true, offset_a: place(origin: [-4.3 mm, 0 mm, 0 mm], z: [0, 0, 1]))
+
+  joint case_right = fixed(top.case_right, case_right_box.hanger.seat, same_way: true)
+  joint drawer_right = prismatic(case_right_box.hanger.rail, drawer_right_box.front.rail, limit: 0 mm..[200 mm, 250 mm, 250 mm, 250 mm][size], at: 0 mm, same_way: true)
+  joint mid_right_a = prismatic(case_right_box.slide_l.rail, mid_right[0].rail, follows: drawer_right, ratio: 0.5, at: 0 mm, same_way: true, offset_a: place(origin: [4.3 mm, 0 mm, 0 mm], z: [0, 0, 1]))
+  joint mid_right_b = prismatic(case_right_box.slide_r.rail, mid_right[1].rail, follows: drawer_right, ratio: 0.5, at: 0 mm, same_way: true, offset_a: place(origin: [-4.3 mm, 0 mm, 0 mm], z: [0, 0, 1]))
+  joint riser_on = fixed(top.riser, riser.board.seat, same_way: true, offset_a: place(origin: [0 mm, 0 mm, 100 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint tray_on = fixed(top.tray, tray.seat, same_way: true)
+  joint strip_on = fixed(tray.rear, strip.seat, same_way: true, offset_a: place(origin: [[48 mm, 62 mm, 62 mm, 62 mm][size], 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint brick_on = fixed(tray.floor, laptop_brick.seat, same_way: true, offset_a: place(origin: [[-203 mm, -220 mm, -220 mm, -220 mm][size], 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint control_on = fixed(top.control, control.seat, same_way: true)
+  joint keypad_on = fixed(top.handset, keypad.seat, same_way: true)
+  // The one mains lead is held here, then hangs in a slack loop to the wall
+  joint clamp_a = fixed(top.under, lead_clamps[0].seat, same_way: true, offset_a: place(origin: [[300 mm, 335 mm, 335 mm, 335 mm][size], top.depth / 2 - [38 mm, 50 mm, 50 mm, 50 mm][size], 0 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint clamp_b = fixed(top.under, lead_clamps[1].seat, same_way: true, offset_a: place(origin: [[455 mm, 560 mm, 560 mm, 560 mm][size], top.depth / 2 - [38 mm, 50 mm, 50 mm, 50 mm][size], 0 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  // Pads on both rails hold the middle of the top up
+  joint pad_1 = fixed(lift_frame.top, rail_pads[0].seat, same_way: true, offset_a: place(origin: [-0.27 * lift_frame.width, -lift_frame.rail_y, 0 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint pad_2 = fixed(lift_frame.top, rail_pads[1].seat, same_way: true, offset_a: place(origin: [0 mm, -lift_frame.rail_y, 0 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint pad_3 = fixed(lift_frame.top, rail_pads[2].seat, same_way: true, offset_a: place(origin: [0.27 * lift_frame.width, -lift_frame.rail_y, 0 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint pad_4 = fixed(lift_frame.top, rail_pads[3].seat, same_way: true, offset_a: place(origin: [-0.27 * lift_frame.width, lift_frame.rail_y, 0 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint pad_5 = fixed(lift_frame.top, rail_pads[4].seat, same_way: true, offset_a: place(origin: [0 mm, lift_frame.rail_y, 0 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint pad_6 = fixed(lift_frame.top, rail_pads[5].seat, same_way: true, offset_a: place(origin: [0.27 * lift_frame.width, lift_frame.rail_y, 0 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint grommets_on = fixed(top.grommets, grommets.seat, same_way: true)
+  // why: the user asked for no phone charger in the drawer, since one could overheat there when closed
+  joint screen_on = fixed(riser.board.stand, screen.seat, same_way: true)
+  joint laptop_on = fixed(top.laptop, laptop.seat, same_way: true)
+  pose sitting = [lift: 0 mm, drawer_left: 0 mm, drawer_right: 0 mm]
+  pose standing = [lift: 330 mm, drawer_left: 0 mm, drawer_right: 0 mm]
+  check clearance(case_left_box, lift_frame) >= 10 mm
+  check no_collisions()
+}

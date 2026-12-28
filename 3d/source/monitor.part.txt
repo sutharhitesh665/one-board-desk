@@ -1,0 +1,50 @@
+partdown 3
+part "Monitor" {
+  material "ABS"
+  color "#1b1c1e"
+  bought
+  designation "Yours"
+  param wide: count = 0 in 0..1 "Screen (0: 27 inch, 1: 39 inch curved)"
+  mass [6.5 kg, 10.4 kg][wide]
+
+  let gap = 95 mm
+  // The 39 inch stand only travels between 87 and 207 mm
+  let lift = [gap, min(max(gap, 87 mm), 207 mm)][wide]
+  let span = [614 mm, 887.8 mm][wide]
+  let tall = [368 mm, 404.4 mm][wide]
+  // Front of the screen at its middle, measured from the foot's centre
+  let face_y = [-26.5 mm, -55.5 mm][wide]
+  // The curved screen has an 800 mm radius. The other is flat but for a hair.
+  let bow = [100000 mm, 800 mm][wide]
+  let slab = [14 mm, 16 mm][wide]
+  let back_y = face_y + slab
+  let glass = [600 mm, 868 mm][wide]
+  let sag = bow - sqrt(bow * bow - span * span / 4)
+  let glass_sag = bow - sqrt(bow * bow - glass * glass / 4)
+
+  // rough: the maker gives the 39 inch stand's overall depth, but not its foot's size
+  sketch foot_plan on xy { foot = rect([250 mm, 300 mm][wide], [200 mm, 240 mm][wide], corner: [60 mm, 30 mm][wide]) }
+  foot = extrude(foot_plan, 10 mm)
+  soft_foot = fillet(edges(foot.top, foot.sides), 3 mm)
+  // Post that the screen slides up and down on
+  sketch neck_plan on xy(5 mm) { neck = rect([60 mm, 70 mm][wide], 26 mm, center: [0, 50 mm], corner: 6 mm) }
+  neck = extrude(neck_plan, lift + 235 mm)
+  // Arm from the post to the screen
+  sketch arm_plan on xz(-40 mm) { arm = rect(100 mm, 100 mm, center: [0, lift + tall / 2], corner: 6 mm) }
+  arm = extrude(arm_plan, 40 mm - back_y + 4 mm)
+  // Housing behind the panel
+  sketch back_plan on xz(-back_y - [20 mm, 47 mm][wide]) { back = rect([420 mm, 460 mm][wide], [240 mm, 250 mm][wide], center: [0, lift + tall / 2], corner: 20 mm) }
+  back = extrude(back_plan, [26 mm, 53 mm][wide])
+  // The panel, curved toward whoever sits at the desk
+  sketch panel_plan on xy(lift) {
+    panel = path([-span / 2, face_y - sag], arc([span / 2, face_y - sag], through: [0, face_y]), line([span / 2, face_y - sag + slab]), arc([-span / 2, face_y - sag + slab], through: [0, face_y + slab]))
+  }
+  panel = extrude(panel_plan, tall)
+  // The lit area, sunk a little behind the bezel
+  sketch screen_plan on xy(lift + [21 mm, 18 mm][wide]) {
+    screen = path([-glass / 2, face_y - glass_sag - 1 mm], arc([glass / 2, face_y - glass_sag - 1 mm], through: [0, face_y - 1 mm]), line([glass / 2, face_y - glass_sag + 0.6 mm]), arc([-glass / 2, face_y - glass_sag + 0.6 mm], through: [0, face_y + 0.6 mm]))
+  }
+  screen = cut(screen_plan, depth: [340 mm, 376 mm][wide], from: -[340 mm, 376 mm][wide])
+  color screen.wall(screen.seg[2]) "#2f4a5c"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

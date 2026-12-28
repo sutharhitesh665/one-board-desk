@@ -1,0 +1,25 @@
+partdown 3
+assembly "Drawer" {
+  // Same origin as its case, when closed
+  param size: count = 1 in 0..3 "Size, set in the desk"
+  param finish: count = 0 in 0..3 "Colour, set in the desk"
+  let box_x = [129 mm, 182 mm, 182 mm, 182 mm][size]
+  let box_y = [195 mm, 245 mm, 245 mm, 245 mm][size]
+  use front = part("drawer_front.part", size: size, finish: finish)
+  use side_l = part("drawer_side.part", size: size)
+  use side_r = part("drawer_side.part", size: size)
+  use inner_front = part("drawer_end.part", size: size)
+  use inner_back = part("drawer_back.part", size: size)
+  use bottom = part("drawer_floor.part", size: size)
+  use slide_l = part("slide_bar.part", height: 25 mm, size: size)
+  use slide_r = part("slide_bar.part", height: 25 mm, size: size)
+  frame origin_front = place(origin: [0 mm, 0 mm, -3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint f = fixed(origin_front, front.seat, same_way: true)
+  joint a = fixed(front.seat, side_l.seat, same_way: true, offset_a: place(origin: [-box_x, 0 mm, -82 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint b = fixed(front.seat, side_r.seat, same_way: true, offset_a: place(origin: [box_x, box_y, -82 mm], z: [0, 0, 1], x: [-1, 0, 0]))
+  joint c = fixed(front.seat, inner_front.seat, same_way: true, offset_a: place(origin: [0 mm, 0 mm, -82 mm], z: [0, 0, 1], x: [-1, 0, 0]))
+  joint d = fixed(front.seat, inner_back.seat, same_way: true, offset_a: place(origin: [0 mm, box_y, -82 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint e = fixed(front.seat, bottom.seat, same_way: true, offset_a: place(origin: [0 mm, box_y / 2, -82 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint g = fixed(front.seat, slide_l.seat, same_way: true, offset_a: place(origin: [-box_x - 2.2 mm, 1 mm, -48 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint h = fixed(front.seat, slide_r.seat, same_way: true, offset_a: place(origin: [box_x + 2.2 mm, 1 mm, -48 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

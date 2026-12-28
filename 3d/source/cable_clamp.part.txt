@@ -1,0 +1,17 @@
+partdown 3
+part "Mains lead clamp" {
+  material "ABS"
+  color "#232427"
+  bought
+  designation "Screw-on cable clamp for a 7 to 8 mm lead"
+  // Grips the mains lead at the desk, so a pull reaches this clamp and not the plug
+  sketch side_view on yz(-6 mm) {
+    base = rect(40 mm, 3 mm, center: [0, -1.5 mm])
+    saddle = rect(18 mm, 14 mm, center: [0, -7 mm], corner: 3 mm)
+    lead = circle(d: 8 mm, center: [0, -7.5 mm])
+    outline = base + saddle - lead
+  }
+  body = extrude(side_view, 12 mm)
+  screws = hole(body.top, at: [[0, -15 mm], [0, 15 mm]], d: 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

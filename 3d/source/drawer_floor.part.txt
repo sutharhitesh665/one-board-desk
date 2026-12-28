@@ -1,0 +1,14 @@
+partdown 3
+part "Drawer floor" {
+  material "BWR plywood" (density: 650 kg/m3, modulus: 5.5 GPa, yield: 15 MPa, ultimate: 30 MPa)
+  color "#d3b487"
+  made by saw then coat
+  or made by cnc_router then coat
+  param size: count = 1 in 0..3 "Size, set in the desk"
+  // Same 18 mm board, set between the sides and ends, so there is no groove to cut
+  let width = [222 mm, 328 mm, 328 mm, 328 mm][size]
+  let length = [159 mm, 209 mm, 209 mm, 209 mm][size]
+  sketch plan on xy { outline = rect(width, length) }
+  board = extrude(plan, 18 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

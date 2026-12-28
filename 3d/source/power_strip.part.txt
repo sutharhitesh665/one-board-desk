@@ -1,0 +1,19 @@
+partdown 3
+part "Surge-protected power strip" {
+  material "ABS"
+  color "#e8e6e1"
+  bought
+  designation "Surge-protected strip, 6 shuttered sockets, 6/16 A, switch, 3 m lead"
+  mass 600 g
+
+  sketch plan on xy { body = rect(400 mm, 58 mm, corner: 8 mm) }
+  body = extrude(plan, 38 mm)
+  soft = fillet(edges(body.top, body.sides), 4 mm)
+  sketch socket_plan on body.top { faces = repeat(circle(d: 40 mm), at: row(from: [-130 mm, 0], to: [165 mm, 0], count: 6)) }
+  sockets = cut(socket_plan, depth: 3 mm)
+  sketch rocker_plan on body.top { rocker = rect(14 mm, 26 mm, center: [-176 mm, 0], corner: 2 mm) }
+  rocker = extrude(rocker_plan, 4 mm)
+  color rocker.top "#d0432f"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+}

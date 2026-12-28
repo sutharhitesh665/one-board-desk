@@ -1,0 +1,27 @@
+partdown 3
+part "Foot and lower column" {
+  material "1018 steel"
+  color "#232427"
+  bought
+  designation ""
+  mass 6.5 kg
+
+  // rough: the maker publishes no foot or column size, so these are typical ones. Measure the delivered frame.
+  param foot_len = 600 mm in 500..700 mm "Measure: foot length"
+  param col_w = 40 mm in 30..60 mm "Measure: inner column width"
+  param col_d = 70 mm in 50..90 mm "Measure: inner column depth"
+  param col_top = 700 mm in 600..715 mm "Measure: inner column top"
+  // Low tapered foot
+  sketch side_view on yz(-35 mm) { foot = polygon([[-foot_len / 2, 12 mm], [foot_len / 2, 12 mm], [foot_len / 2, 22 mm], [90 mm, 40 mm], [-90 mm, 40 mm], [-foot_len / 2, 22 mm]]) }
+  foot = extrude(side_view, 70 mm)
+  foot_ends = fillet(edges(foot, vertical), 16 mm)
+  // Adjustable glides level the desk on tile
+  sketch glide_plan on xy { pads = repeat(circle(d: 34 mm), at: [[0, -foot_len / 2 + 40 mm], [0, foot_len / 2 - 40 mm]]) }
+  glides = extrude(glide_plan, 14 mm)
+  // The fixed inner stage of the lift
+  sketch column_plan on xy(30 mm) { tube = rect(col_w, col_d, corner: 5 mm) }
+  column = extrude(column_plan, col_top - 30 mm)
+  frame floor = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lift = place(origin: [0, 0, 720 mm], z: [0, 0, 1], x: [1, 0, 0])
+
+}

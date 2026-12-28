@@ -1,0 +1,18 @@
+partdown 3
+part "Drawer case side" {
+  material "BWR plywood" (density: 650 kg/m3, modulus: 5.5 GPa, yield: 15 MPa, ultimate: 30 MPa)
+  color "#d3b487"
+  made by saw then drill then coat
+  or made by cnc_router then coat
+  param size: count = 1 in 0..3 "Size, set in the desk"
+  let depth = [220 mm, 270 mm, 270 mm, 270 mm][size]
+  let height = 75 mm
+  // The slide is screwed to this board
+  sketch plan on xy { outline = rect(18 mm, depth, center: [0, depth / 2]) }
+  board = extrude(plan, height, down: true)
+  // Pilot holes for the screws from the board above
+  pilots = hole(board.top, at: row(from: [0, 30 mm], to: [0, depth - 30 mm], count: 3), d: 3 mm, depth: 30 mm)
+  // No sharp edge over the knees
+  soft = fillet(edges(board.bottom, board.left + board.right), 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

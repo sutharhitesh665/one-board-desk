@@ -1,0 +1,12 @@
+part,name,quantity,cut_length_mm,cut_width_mm,thickness_mm,material
+1,Desktop,1,1598,748,18,BWR plywood IS 303
+2,Platform,1,898,248,18,BWR plywood IS 303
+3,Leg face,4,120,100,18,BWR plywood IS 303
+4,Leg side,2,194,100,18,BWR plywood IS 303
+5,Drawer front,2,424,92,18,BWR plywood IS 303
+6,Case top,2,426,270,18,BWR plywood IS 303
+7,Case side,4,270,75,18,BWR plywood IS 303
+8,Case back,2,390,75,18,BWR plywood IS 303
+9,Drawer side,4,245,64,18,BWR plywood IS 303
+10,Drawer end,4,328,64,18,BWR plywood IS 303
+11,Drawer floor,2,328,209,18,BWR plywood IS 303

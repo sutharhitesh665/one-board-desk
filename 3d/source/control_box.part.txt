@@ -1,0 +1,15 @@
+partdown 3
+part "Frame control box" {
+  material "1018 steel"
+  color "#232427"
+  bought
+  designation ""
+  mass 1 kg
+
+  // rough: its place on the frame may differ, so put it wherever it clears the tray
+  sketch plan on xy { body = rect(220 mm, 90 mm, corner: 6 mm) }
+  body = extrude(plan, 38 mm, down: true)
+  soft = fillet(edges(body.bottom, body.sides), 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+}

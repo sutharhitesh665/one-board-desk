@@ -1,0 +1,15 @@
+partdown 3
+part "Drawer case back" {
+  material "BWR plywood" (density: 650 kg/m3, modulus: 5.5 GPa, yield: 15 MPa, ultimate: 30 MPa)
+  color "#d3b487"
+  made by saw then coat
+  or made by cnc_router then coat
+  param size: count = 1 in 0..3 "Size, set in the desk"
+  let width = [284 mm, 390 mm, 390 mm, 390 mm][size]
+  let height = 75 mm
+  // Keeps the two sides square and parallel
+  sketch plan on xy { outline = rect(width, 18 mm, center: [0, 9 mm]) }
+  board = extrude(plan, height, down: true)
+  soft = fillet(edges(board.bottom, board.front + board.back), 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

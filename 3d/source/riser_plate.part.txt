@@ -1,0 +1,39 @@
+partdown 3
+part "Platform leg plate" {
+  material "BWR plywood" (density: 650 kg/m3, modulus: 5.5 GPa, yield: 15 MPa, ultimate: 30 MPa)
+  color "#75503a"
+  made by saw then drill then glue
+  or made by cnc_router then drill then glue
+  param finish: count = 0 in 0..3 "Colour, set in the desk"
+  let height = 100 mm
+  let wide = 120 mm
+  let narrow = 60 mm
+  // The wedge from the sketch, wide at the top
+  sketch plan on xz { wedge = polygon([[-narrow / 2, 0], [narrow / 2, 0], [wide / 2, height], [-wide / 2, height]]) }
+  // 18 mm board
+  board = extrude(plan, 18 mm, both: true)
+  dowel_holes = hole(board.top, at: [[-35 mm, 0], [35 mm, 0]], d: 8 mm, depth: 25 mm)
+  // Pilot holes for the screws that come up through the desk top
+  pilots = hole(board.bottom, at: [[-15 mm, 0], [15 mm, 0]], d: 3 mm, depth: 32 mm)
+  // Colours: each line paints one face of the chosen laminate, or else the hidden face
+  let hid = [0, 0, 0]
+  let at_front = [0, -9 mm, height / 2]
+  let at_back = [0, 9 mm, height / 2]
+  let at_left = [-(wide + narrow) / 4, 0, height / 2]
+  let at_right = [(wide + narrow) / 4, 0, height / 2]
+  color board.near([hid, at_front, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_back, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_left, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_right, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, hid, at_front, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_back, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_left, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_right, hid][finish]) "#26262a"
+  color board.near([hid, hid, hid, at_front][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_back][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_left][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_right][finish]) "#8d9093"
+  color board.bottom "#d3b487"
+  color board.top "#d3b487"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

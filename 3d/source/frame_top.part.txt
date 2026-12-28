@@ -1,0 +1,42 @@
+partdown 3
+part "Lift columns, rails and brackets" {
+  material "1018 steel"
+  color "#232427"
+  bought
+  designation "Dual-motor height-adjustable desk frame, black, width {width:mm} mm, 100 kg or more"
+  mass 17 kg
+
+  param size: count = 1 in 0..3 "Size, set in the desk"
+  // Frames sold in India stretch from about 1000-1075 mm to 1700-1800 mm, so each desk size is within reach
+  let width = [1080 mm, 1380 mm, 1480 mm, 1680 mm][size]
+  let column_x = width / 2 - 83 mm
+  // rough: makers publish no rail or bracket size. A frame sold for 600 mm deep tops has brackets under 600 mm. Measure the delivered frame, enter the sizes here, and see that the drawer cases still clear.
+  param rail_y = 55 mm in 30..90 mm "Measure: rail from column centre"
+  param rail_w = 25 mm in 15..50 mm "Measure: rail width"
+  param rail_h = 40 mm in 20..60 mm "Measure: rail height"
+  param bracket_len = 560 mm in 450..680 mm "Measure: side bracket length"
+  param outer_len = 640 mm in 500..660 mm "Measure: outer column length"
+  let bracket_x = column_x + 35 mm
+  // Two rails tie the columns together
+  sketch rail_plan on yz(-bracket_x - 3 mm) { rails = repeat(rect(rail_w, rail_h, center: [0, -5 mm - rail_h / 2], corner: 2 mm), at: [[-rail_y, 0], [rail_y, 0]]) }
+  rails = extrude(rail_plan, 2 * bracket_x + 6 mm)
+  // Motor heads join column to rails
+  sketch head_plan on xy(-5 mm) { heads = repeat(rect(80 mm, 2 * rail_y, corner: 3 mm), at: [[-column_x, 0], [column_x, 0]]) }
+  heads = extrude(head_plan, rail_h, down: true)
+  // Moving outer stage, a tube over the inner column
+  sketch column_plan on xy(-10 mm) { tubes = repeat(rect(50 mm, 80 mm, corner: 7 mm), at: [[-column_x, 0], [column_x, 0]]) }
+  columns = extrude(column_plan, outer_len - 5 mm, down: true)
+  sketch bore_plan on xy(-15 mm - outer_len) { bores = repeat(rect(45 mm, 75 mm, corner: 5 mm), at: [[-column_x, 0], [column_x, 0]]) }
+  bores = cut(bore_plan, from: -outer_len - 5 mm, depth: outer_len + 5 mm)
+  // Side brackets carry the top
+  sketch plate_plan on xy(-4 mm) { plates = repeat(rect(48 mm, bracket_len, corner: 6 mm), at: [[-bracket_x - 24 mm, 0], [bracket_x + 24 mm, 0]]) }
+  plates = extrude(plate_plan, 4 mm)
+  sketch web_plan on xy { webs = repeat(rect(4 mm, bracket_len - 20 mm), at: [[-bracket_x - 2 mm, 0], [bracket_x + 2 mm, 0]]) }
+  webs = extrude(web_plan, 34 mm, down: true)
+  // The screws into the desk top go here
+  screw_holes = hole(plates.top, at: mirrored([[bracket_x + 30 mm, 90 mm], [bracket_x + 30 mm, bracket_len / 2 - 30 mm]], across: both), d: 7 mm)
+  frame lift_left = place(origin: [-column_x, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lift_right = place(origin: [column_x, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+}

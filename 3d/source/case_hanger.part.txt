@@ -1,0 +1,18 @@
+partdown 3
+part "Drawer case top board" {
+  material "BWR plywood" (density: 650 kg/m3, modulus: 5.5 GPa, yield: 15 MPa, ultimate: 30 MPa)
+  color "#d3b487"
+  made by saw then drill then coat
+  or made by cnc_router then coat
+  param size: count = 1 in 0..3 "Size, set in the desk"
+  let width = [320 mm, 426 mm, 426 mm, 426 mm][size]
+  let depth = [220 mm, 270 mm, 270 mm, 270 mm][size]
+  // This board carries the whole drawer: eight screws go up through it into the desk top
+  sketch plan on xy { outline = rect(width, depth, center: [0, depth / 2]) }
+  board = extrude(plan, 18 mm, down: true)
+  up_screws = hole(board.bottom, at: grid(center: [0, -depth / 2], count: [4, 2], step: [(width - 110 mm) / 3, depth - 80 mm]), d: 4.5 mm, countersink_d: 9 mm)
+  // Screws go down through it into the edges of the case sides
+  side_screws = hole(board.top, at: grid(center: [0, depth / 2], count: [2, 3], step: [width - 18 mm, depth / 2 - 30 mm]), d: 4.5 mm, countersink_d: 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

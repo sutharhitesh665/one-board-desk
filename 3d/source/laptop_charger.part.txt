@@ -1,0 +1,14 @@
+partdown 3
+part "Laptop charger" {
+  material "ABS"
+  color "#f2f1ee"
+  bought
+  designation "Yours"
+  mass 300 g
+
+  sketch plan on xy { body = rect(78 mm, 78 mm, corner: 12 mm) }
+  body = extrude(plan, 28 mm)
+  soft = fillet(edges(body.top + body.bottom, body.sides), 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+}

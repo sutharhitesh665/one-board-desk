@@ -1,0 +1,74 @@
+partdown 3
+part "Platform top" {
+  material "BWR plywood" (density: 650 kg/m3, modulus: 5.5 GPa, yield: 15 MPa, ultimate: 30 MPa)
+  color "#75503a"
+  made by saw then drill then glue
+  or made by cnc_router then glue
+  param size: count = 1 in 0..3 "Size, set in the desk"
+  param finish: count = 0 in 0..3 "Colour, set in the desk"
+  let length = [700 mm, 800 mm, 900 mm, 1000 mm][size]
+  let depth = 250 mm
+  // 18 mm board and laminate on both faces
+  let thick = 20 mm
+  let leg_x = [230 mm, 270 mm, 310 mm, 350 mm][size]
+  sketch plan on xy {
+    board = rect(length, depth, corner: 20 mm)
+    // The monitor's leads go down through this notch
+    notch = slot(from: [-30 mm, depth / 2], to: [30 mm, depth / 2], width: 44 mm)
+    outline = board - notch
+  }
+  board = extrude(plan, thick)
+  // Blind holes for the glued dowels in the legs
+  dowel_holes = hole(board.bottom, at: grid(center: [0, 0], count: [2, 2], step: [2 * leg_x - 70 mm, 212 mm]), d: 8 mm, depth: 12 mm)
+  dowel_holes_outer = hole(board.bottom, at: grid(center: [0, 0], count: [2, 2], step: [2 * leg_x + 70 mm, 212 mm]), d: 8 mm, depth: 12 mm)
+  // Colours: each line paints one face of the chosen laminate, or else the hidden face
+  let hid = [0, 0, 0]
+  let at_top = [0, 0, thick]
+  let at_left = [-length / 2, 0, thick / 2]
+  let at_right = [length / 2, 0, thick / 2]
+  let at_front = [0, -depth / 2, thick / 2]
+  let at_fl = [-(length / 2 - 0.2929 * 20 mm), -(depth / 2 - 0.2929 * 20 mm), thick / 2]
+  let at_fr = [(length / 2 - 0.2929 * 20 mm), -(depth / 2 - 0.2929 * 20 mm), thick / 2]
+  let at_bl = [-(length / 2 - 0.2929 * 20 mm), (depth / 2 - 0.2929 * 20 mm), thick / 2]
+  let at_br = [(length / 2 - 0.2929 * 20 mm), (depth / 2 - 0.2929 * 20 mm), thick / 2]
+  let at_backl = [-150 mm, depth / 2, thick / 2]
+  let at_backr = [150 mm, depth / 2, thick / 2]
+  color board.near([hid, at_top, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_left, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_right, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_front, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_fl, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_fr, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_bl, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_br, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_backl, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_backr, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, hid, at_top, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_left, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_right, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_front, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_fl, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_fr, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_bl, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_br, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_backl, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_backr, hid][finish]) "#26262a"
+  color board.near([hid, hid, hid, at_top][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_left][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_right][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_front][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_fl][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_fr][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_bl][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_br][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_backl][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_backr][finish]) "#8d9093"
+  color board.bottom "#b9b3a8"
+  // The notch shows the sealed board
+  color board.near([0, depth / 2 - 22 mm, thick / 2]) "#d3b487"
+  color board.near([45.6 mm, depth / 2 - 15.6 mm, thick / 2]) "#d3b487"
+  color board.near([-45.6 mm, depth / 2 - 15.6 mm, thick / 2]) "#d3b487"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dowels = axis(dowel_holes + dowel_holes_outer, at: board.bottom)
+  frame stand = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

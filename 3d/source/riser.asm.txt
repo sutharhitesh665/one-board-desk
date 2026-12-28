@@ -1,0 +1,19 @@
+partdown 3
+assembly "Monitor platform" {
+  // Origin: middle of its footprint, on the desk top
+  param size: count = 1 in 0..3 "Size, set in the desk"
+  param finish: count = 0 in 0..3 "Colour, set in the desk"
+  let leg_x = [230 mm, 270 mm, 310 mm, 350 mm][size]
+  use plates = part("riser_plate.part", finish: finish, copies: 4)
+  use webs = part("riser_web.part", finish: finish, copies: 2)
+  use board = part("riser_top.part", size: size, finish: finish)
+  use dowels = part("dowel.part", copies: 8)
+  joint t = fixed(world, board.seat, same_way: true, offset_a: place(origin: [0 mm, 0 mm, 100 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint p0 = fixed(board.seat, plates[0].seat, same_way: true, offset_a: place(origin: [-leg_x, -106 mm, -100 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint p1 = fixed(board.seat, plates[1].seat, same_way: true, offset_a: place(origin: [leg_x, -106 mm, -100 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint p2 = fixed(board.seat, plates[2].seat, same_way: true, offset_a: place(origin: [-leg_x, 106 mm, -100 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint p3 = fixed(board.seat, plates[3].seat, same_way: true, offset_a: place(origin: [leg_x, 106 mm, -100 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint w0 = fixed(board.seat, webs[0].seat, same_way: true, offset_a: place(origin: [-leg_x, 0 mm, -100 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint w1 = fixed(board.seat, webs[1].seat, same_way: true, offset_a: place(origin: [leg_x, 0 mm, -100 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint d = fixed(board.dowels, dowels.shoulder, same_way: true)
+}

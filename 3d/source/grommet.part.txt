@@ -1,0 +1,14 @@
+partdown 3
+part "Cable grommet" {
+  material "ABS"
+  color "#232427"
+  bought
+  designation "60 mm desk cable grommet"
+
+  sketch rim_plan on xy { ring = circle(d: 68 mm) - circle(d: 52 mm) }
+  rim = extrude(rim_plan, 2.5 mm)
+  sketch sleeve_plan on xy { ring = circle(d: 59.5 mm) - circle(d: 52 mm) }
+  sleeve = extrude(sleeve_plan, 20 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

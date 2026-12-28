@@ -1,0 +1,11 @@
+partdown 3
+part "Rail packing pad" {
+  material "EPDM rubber" (density: 1300 kg/m3)
+  color "#1b1b1d"
+  bought
+  designation "Hard rubber pad, 60 x 25 mm, as thick as the gap (5 mm drawn)"
+  // Fills the gap between the frame's rails and the desk top, so an 18 mm board can't sag between the legs
+  sketch plan on xy { pad = rect(60 mm, 25 mm, corner: 2 mm) }
+  pad = extrude(plan, 5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

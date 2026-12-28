@@ -1,0 +1,26 @@
+partdown 3
+part "Platform leg web" {
+  material "BWR plywood" (density: 650 kg/m3, modulus: 5.5 GPa, yield: 15 MPa, ultimate: 30 MPa)
+  color "#75503a"
+  made by saw then glue
+  or made by cnc_router then glue
+  param finish: count = 0 in 0..3 "Colour, set in the desk"
+  let height = 100 mm
+  let length = 194 mm
+  // Joins the front and back plates of a leg, against rocking
+  sketch plan on xy { outline = rect(18 mm, length) }
+  board = extrude(plan, height)
+  // Colours: each line paints one face of the chosen laminate, or else the hidden face
+  let hid = [0, 0, 0]
+  let at_left = [-9 mm, 0, height / 2]
+  let at_right = [9 mm, 0, height / 2]
+  color board.near([hid, at_left, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, at_right, hid, hid][finish]) "#ecebe6"
+  color board.near([hid, hid, at_left, hid][finish]) "#26262a"
+  color board.near([hid, hid, at_right, hid][finish]) "#26262a"
+  color board.near([hid, hid, hid, at_left][finish]) "#8d9093"
+  color board.near([hid, hid, hid, at_right][finish]) "#8d9093"
+  color board.bottom "#d3b487"
+  color board.top "#d3b487"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
