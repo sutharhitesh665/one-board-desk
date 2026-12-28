@@ -58,6 +58,7 @@ The number of carpenter days is an estimate. Screws, wood glue, sealer, power st
 | Folder | Contents |
 |---|---|
 | [`docs`](docs) | The project page, images and carpenter PDFs |
+| [`src`](src) | Source of the 3D hall on the project page, built with three.js |
 | [`cut-lists`](cut-lists) | Cut sizes and board layouts for each size |
 | [`3d`](3d) | STEP and STL models |
 | [`3d/source`](3d/source) | Editable model source in Partdown, the text format of Claude's 3D Builds |

@@ -60,14 +60,24 @@ const fs=on=>{$('stage').classList.toggle('fs',on);document.documentElement.styl
 const phone=document.documentElement.classList.contains('phone');
 const open=async on=>{fs(on);try{if(on)await $('stage').requestFullscreen();else if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}};
 $('full').onclick=()=>open(!$('stage').classList.contains('fs'));
-// Phones: the 3D view loads only when asked for, and opens full screen, so the page scrolls freely
-$('go').onclick=e=>{if(!self.claude||!self.load3d)return;e.preventDefault();$('live').classList.add('on');open(true);self.load3d();$('full').focus()};
+// The hall: the same places and actions as the 3D editor, each on a button that is always in view. It loads only when opened.
+let hall,back;const HS={place:'hall',h:0,open:false};
+const ROWS=[['View','place',[['hall','Hall'],['room','Room'],['apart','Take apart']]],['Height','h',[[0,'75 cm'],[1,'90'],[2,'108'],[3,'123']]],['Size','size',SIZES.map((s,i)=>[i,String(s.l)])],['Colour','col',COLS.map((c,i)=>[i,c[0],c[1]])],['Drawers','open',[[false,'Closed'],[true,'Open']]]];
+const panel=()=>{const at=k=>k in HS?HS[k]:S[k];$('hp').innerHTML=ROWS.map(([t,k,o])=>`<div><span class="k2" id="k-${k}">${t}</span><div class="seg" role="group" aria-labelledby="k-${k}">${o.map(([v,n,c],i)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${at(k)===v}"${HS.place==='apart'&&(k==='h'||k==='open')?' disabled':''}>${c?`<i style="background:${c}"></i><span class="cn">${n}</span>`:n}</button>`).join('')}</div></div>`).join('')};
+$('hp').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.k,i=+b.dataset.i,v=ROWS.find(r=>r[1]===k)[2][i][0];if(k in HS)HS[k]=v;else{S[k]=v;draw()}panel();$('hp').querySelector(`[data-k=${k}][data-i="${i}"]`).focus({preventScroll:true});if(hall)hall.set({...HS,size:S.size,col:S.col})};
+const others=on=>document.querySelectorAll('header,main,footer').forEach(e=>e.inert=on);
+const shut=()=>{if($('hall').hidden)return;$('hall').hidden=true;document.documentElement.style.overflow='';others(false);if(hall)hall.stop();if(back)back.focus()};
+async function enter(e){e.preventDefault();back=e.currentTarget;$('hall').hidden=false;document.documentElement.style.overflow='hidden';others(true);panel();$('hx').focus();
+ if(hall){hall.set({...HS,size:S.size,col:S.col});hall.wake();return}
+ $('hm').textContent='Setting up the hall…';try{const m=await import('./hall.js');hall=m.open($('h3'),S,{phone,lost(){$('hm').textContent='The 3D view stopped. Close it and open it again.';hall=null;$('h3').querySelectorAll('canvas,.tags').forEach(x=>x.remove())}});await hall.ready;hall.set({...HS,size:S.size,col:S.col});$('hm').textContent='';if($('hall').hidden)hall.stop()}
+ catch(x){hall=null;$('h3').querySelectorAll('canvas,.tags').forEach(x=>x.remove());$('hm').textContent='The 3D view could not start on this device. The pictures and files on the page still work.'}}
+$('go').onclick=enter;$('hx').onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 let wasUp=innerWidth<=700;addEventListener('resize',()=>{const u=innerWidth<=700;if(u!==wasUp){wasUp=u;draw()}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)fs(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('stage').classList.contains('fs')){fs(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$(phone?'go':'full').focus()}});
 // Outside Claude the live 3D view cannot run, so the page shows a desk to turn: 72 pictures, one every 5 degrees
 if(document.documentElement.classList.contains('web')){const c=$('spin'),x=c.getContext('2d'),T=[];let a=0,v=0,down=null,raf=0,at72=-1;
- $('acts').textContent='Drag the desk to turn it.';
+ $('acts').textContent='Drag the desk to turn it, or explore it in a hall: set the height, open the drawers, take it apart.';
  const paint=()=>{const n=((Math.round(a)%72)+72)%72,t=T[n/9|0];if(t&&n!==at72)x.drawImage(t,n%3*1000,(n%9/3|0)*667,1000,667,0,0,1000,667),at72=n};
  const run=()=>{raf=0;if(!down&&Math.abs(v)>.02){a+=v;v*=.93;raf=requestAnimationFrame(run)}paint()},go=()=>raf||=requestAnimationFrame(run);
  const load=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{T[k]=i;ok()};i.onerror=no;i.src=`web/t${k}.webp`});

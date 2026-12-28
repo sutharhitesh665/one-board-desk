@@ -23,8 +23,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}:focus
 </style></head><body>
 <script>{const n=navigator;if(matchMedia("(pointer:coarse) and (hover:none)").matches||Math.min(screen.width,screen.height)<700)document.documentElement.classList.add("phone");if(!self.claude&&!/claude/.test(location.hostname))document.documentElement.classList.add("web")}</script>
 <style>
-#spin{display:none}.web #live,.web #go,.web #full,.web #turn{display:none!important}
-.web #stage,.web.phone #stage{background:#f1f0ed;height:min(calc(100svh - 116px),66.7vw);min-height:0}.web #spin{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:grab;touch-action:pan-y;outline-offset:-4px}.web #spin:active{cursor:grabbing}
+#spin{display:none}.web #live,.web #full,.web #turn{display:none!important}.web #go{position:absolute;left:50%;bottom:20px;translate:-50% 0;z-index:2;display:flex;align-items:center;min-height:50px;padding:0 28px;border-radius:99px;background:#161615;color:#fff;font-weight:500;text-decoration:none;white-space:nowrap}
+.web #stage,.web.phone #stage{background:#f1f0ed;height:min(calc(100svh - 116px),66.7vw);min-height:0}.web.phone #stage{height:calc(66.7vw + 62px)}.web.phone #spin{height:66.7vw}.web.phone #go{bottom:6px}.web #spin{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:grab;touch-action:pan-y;outline-offset:-4px}.web #spin:active{cursor:grabbing}
 header{padding-block:16px;display:flex;flex-wrap:wrap;gap:2px 32px;justify-content:space-between;align-items:baseline}header h1{font-size:24px;letter-spacing:-.02em}header p{font-size:15px}
 #stage{position:relative;height:calc(100svh - 116px);min-height:440px;max-height:1000px;background:var(--bg)}
 #live{position:absolute;inset:0}#live a{position:absolute;inset:0;color:#161615}#live img{width:100%;height:100%;object-fit:cover;display:block}#live span{position:absolute;left:20px;bottom:20px;background:#fff;padding:10px 18px;border-radius:99px;font-weight:500}
@@ -32,7 +32,7 @@ header{padding-block:16px;display:flex;flex-wrap:wrap;gap:2px 32px;justify-conte
 #acts{max-width:none;font-size:15px;padding-top:16px}
 #stage.fs{position:fixed;inset:0;z-index:50;height:100dvh;min-height:0;max-height:none}
 #go,#turn{display:none}#stage.tall{background:#f1f0ed}#stage.tall #live{left:50%;right:auto;translate:-50% 0;width:min(100%,62vh)}
-@media(orientation:landscape){.phone .fs #turn{display:block;position:absolute;left:20px;top:calc(16px + env(safe-area-inset-top));color:#161615;font-size:15px}}.phone #live{display:none}.phone #live.on{display:block}
+.phone #live{display:none}.phone #live.on{display:block}
 #msg{position:absolute;inset:auto 20px 50%;text-align:center;color:#161615}
 .phone #stage{height:min(100vw,62svh);min-height:320px;background:#f1f0ed url(phone.webp) center/contain no-repeat}
 .phone #go{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;min-height:50px;padding:0 28px;border-radius:99px;background:#161615;color:#fff;font-weight:500;text-decoration:none;white-space:nowrap}
@@ -43,8 +43,8 @@ header{padding-block:16px;display:flex;flex-wrap:wrap;gap:2px 32px;justify-conte
 </style>
 <header class="w"><h1>One board. One complete desk.</h1><p class="mut">Open design for a height-adjustable desk.</p></header>
 <main>
-<div id="stage"><canvas id="spin" width="1000" height="667" tabindex="0" role="img" aria-label="Walnut desk. Drag, or use the left and right arrow keys, to turn it"></canvas><div id="live" title="The desk in 3D"><a href="https://claude.ai/artifact/3LpeFkuakosAQ4hDSGyLZJ"><img src="desk.webp" alt="The walnut desk with its monitor platform and two drawers"><span>Open in 3D</span></a></div><a id="go" role="button" href="https://claude.ai/artifact/TtsSCkpQSiDRn8p1AuYrfW#tab-try-it">Explore in 3D</a><span id="turn">Turn your phone upright for the best view</span><button id="full">Full screen</button></div>
-<p class="w mut" id="acts">Use the panels on the wall to set the height and colour. Switch to the room, or take the desk apart.</p>
+<div id="stage"><canvas id="spin" width="1000" height="667" tabindex="0" role="img" aria-label="Walnut desk. Drag, or use the left and right arrow keys, to turn it"></canvas><div id="live" title="The desk in 3D"><a href="https://claude.ai/artifact/3LpeFkuakosAQ4hDSGyLZJ"><img src="desk.webp" alt="The walnut desk with its monitor platform and two drawers"><span>Open in 3D</span></a></div><a id="go" role="button" href="https://claude.ai/artifact/TtsSCkpQSiDRn8p1AuYrfW#tab-try-it">Explore in 3D</a><button id="full">Full screen</button></div>
+<p class="w mut" id="acts">Switch between the hall and the room, change the height, or take the desk apart.</p>
 
 <style>
 #pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(32px,5vw,72px);align-items:center}
@@ -118,6 +118,21 @@ main>section{padding-block:52px}h2{font-size:27px}#acts{padding-top:12px}
 #cost,#how{gap:20px}dl div{gap:14px}footer{gap:20px}
 }
 </style>
+<style>
+#hall{position:fixed;inset:0;z-index:60;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh;background:#e9e2d6;color:#161615}#hall[hidden]{display:none}
+#h3{position:relative;overflow:hidden}#h3 canvas{position:absolute;inset:0;display:block;outline-offset:-4px;cursor:grab}#h3 canvas:active{cursor:grabbing}
+.tags{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s}.tags span{position:absolute;left:0;top:0;background:#161615;color:#fff;font-size:13px;line-height:1;padding:6px 10px;border-radius:99px;white-space:nowrap}
+#hx{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:2;min-height:44px;padding:0 18px;border-radius:99px;background:#161615;color:#fff;font-size:15px;font-weight:500}
+#hm{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 24px;font-size:15px}#hm:empty{display:none}
+#hp{background:#fff;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:grid;gap:8px}
+#hp>div{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:8px}#hp .k2{font-size:14px;color:#6b6a66}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#efeeeb;border-radius:14px;padding:3px}.seg button{min-height:44px;padding:0 4px;border-radius:11px;font-size:15px;font-weight:500;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #0003}.seg i{width:20px;height:20px;border-radius:50%;border:1px solid #0002;flex:none}.seg button:disabled{opacity:.4}
+@media(max-width:480px),(orientation:landscape) and (max-height:520px){.seg .cn{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.seg i{width:26px;height:26px}}
+@media(max-height:680px) and (orientation:portrait){#hp{gap:5px}.seg button{min-height:40px}}
+@media(min-width:900px){#hp{grid-template-columns:1fr 1fr;gap:10px 40px;padding:16px max(4vw,20px) 20px}}
+@media(orientation:landscape) and (max-height:520px){#hall{grid-template-rows:100%;grid-template-columns:minmax(0,1fr) 330px}#hp{align-content:center;grid-template-columns:none;gap:6px;overflow:auto}.seg button{min-height:40px}}
+</style>
+<div id="hall" role="dialog" aria-modal="true" aria-label="The desk in 3D" hidden><div id="h3"><p id="hm" role="status"></p><button id="hx">Close</button></div><div id="hp"></div></div>
 <footer class="w"><div><p class="mut" style="font-size:15px;margin-bottom:6px">Designed by</p><b>Hitesh Suthar</b><nav id="links"></nav></div><p class="mut" style="font-size:15px;max-width:44ch">A reference design. Go through it with your carpenter before building. If you build one, share what you learned.<br><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use it, change it, sell it. Just credit Hitesh Suthar.</p></footer>
 <script src="page.js"></script>
 <script type="module" src="live.js"></script>
