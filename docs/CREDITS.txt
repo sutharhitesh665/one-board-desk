@@ -1,10 +1,9 @@
 3D models used in the hall and room view. All were changed: simplified, resized, recoloured or reposed.
 
 Person: Microsoft Rocketbox Avatar Library, https://github.com/microsoft/Microsoft-Rocketbox (MIT License, text below)
-Sofa: "Glam Velvet Sofa", (c) 2021 Wayfair, LLC, model by Eric Chadwick. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Plant: "Diffuse Transmission Plant", (c) 2024 Darmstadt Graphics Group GmbH, materials by Eric Chadwick, CC BY 4.0. Original plant by Rico Cilliers, CC0.
 Orange chair: "Sheen Chair", (c) 2020 Wayfair, LLC, model by Eric Chadwick. CC0 1.0.
-Sofa, plant and chair files: https://github.com/KhronosGroup/glTF-Sample-Assets
+Plant and chair files: https://github.com/KhronosGroup/glTF-Sample-Assets
 
 three.js: (c) 2010-2022 three.js authors, https://threejs.org (MIT License, text below)
 

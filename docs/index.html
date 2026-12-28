@@ -116,6 +116,7 @@ main>section{padding-block:52px}h2{font-size:27px}#acts{padding-top:12px}
 </style>
 <style>
 #hall{position:fixed;inset:0;z-index:60;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh;background:#e9e2d6;color:#161615}#hall[hidden]{display:none}
+#h3 .hot{position:absolute;left:0;top:0;min-height:36px;padding:0 14px;border-radius:12px;background:#fff;color:#161615;font-size:14px;font-weight:500;box-shadow:0 1px 6px #0003;white-space:nowrap;opacity:0;transition:opacity .4s}#h3 .hot::after{content:'';position:absolute;inset:-6px 0}.on #h3 .hot{opacity:1}
 #hall.in{position:absolute;z-index:1;height:100%;display:block;background:none}#hall.in[hidden]{display:none}.in #h3{position:absolute;inset:0}#h3 canvas{opacity:0;transition:opacity .4s}.on #h3 canvas{opacity:1}
 #h3{position:relative;overflow:hidden}#h3 canvas{position:absolute;inset:0;display:block;outline-offset:-4px;cursor:grab}#h3 canvas:active{cursor:grabbing}
 .tags{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s}.tags span{position:absolute;left:0;top:0;background:#161615;color:#fff;font-size:13px;line-height:1;padding:6px 10px;border-radius:99px;white-space:nowrap}
