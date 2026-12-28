@@ -74,7 +74,7 @@ let going;const begin=()=>going||=(async()=>{const clear=()=>{hall=null;box.clas
  catch(x){clear();$('hm').textContent='The 3D view could not start on this device. The pictures and files on the page still work.'}})();
 let seen=true;
 if(hero){box.hidden=false;panel();$('hx').onclick=()=>{begin();wide(box.classList.contains('in'))};addEventListener('keydown',e=>{if(e.key==='Escape')wide(false)});
- $('acts').textContent='Swipe or drag sideways to look around. All options has size, colour and drawers.';
+ $('acts').innerHTML='Swipe or drag sideways to look around. All options has size, colour and drawers. <a href="https://claude.ai/artifact/3LpeFkuakosAQ4hDSGyLZJ#tab-try-it" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:4px;display:inline-block;padding-block:10px">Open the full 3D model in Claude</a>';
  new IntersectionObserver(e=>{const now=e[e.length-1].isIntersecting;if(now===seen)return;seen=now;if(hall)seen?hall.wake():hall.stop()}).observe($('stage'));
  // Data saver and very small memory: show the picture, and start on the first tap
  const n=navigator,wait=(n.connection&&n.connection.saveData)||(n.deviceMemory&&n.deviceMemory<=2);if(wait)$('hm').textContent='Pick an option below to start the 3D view.';else if(document.readyState==='complete')begin();else addEventListener('load',begin)}
