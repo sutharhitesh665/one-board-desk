@@ -11,10 +11,10 @@ const NAMES=['','Desktop','Platform','Leg face','Leg side','Drawer front','Case 
 // Exports: ready-made files for each size and colour
 const VIEWS=[['iso','Isometric'],['front','Front'],['side','Side'],['top','Top']];
 const tag=()=>`${SIZES[S.size].l}x${SIZES[S.size].d}`,hue=()=>COLS[S.col][0].toLowerCase(),src=v=>`files/${v}-${S.size}-${S.col}.jpg`;
-function files(){$('views').innerHTML=VIEWS.map(([v,t])=>`<button data-v="${v}"><img src="${src(v)}" width="2400" height="1600" loading="lazy" alt="${t} view"><span>${t}</span></button>`).join('');
+function files(){$('views').innerHTML=VIEWS.map(([v,t],j)=>`<button data-v="${v}" aria-label="Save the ${t.toLowerCase()} view"><i style="background-image:url(th/${S.size}${S.col}.webp);background-position:${j%2*100}% ${(j>>1)*100}%"></i><span>${t}</span></button>`).join('');
  $('views').onclick=e=>{const b=e.target.closest('button');if(b)save(src(b.dataset.v),`one-board-desk-${b.dataset.v}-${tag()}-${hue()}.jpg`)};$('xim').src=src('exploded')}
 let dl;const use=self.claude&&self.claude.use?self.claude.use('downloads').then(d=>dl=d,()=>{}):Promise.resolve();
-const say=t=>$('note').textContent=t;
+let sayT;const say=t=>{$('note').textContent=t;clearTimeout(sayT);if(t)sayT=setTimeout(()=>$('note').textContent='',6000)};
 async function give(name,data){if(!dl){say('Preparing the download…');await use}if(!dl){if(self.claude)return say('Downloads are not available in this view. Open the page on claude.ai to save files.');const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);return say('Saved '+name)}
  try{await dl.save({filename:name,data});say('Saved '+name)}catch(e){say(e&&e.code==='declined'?'':e&&e.code==='rate_limited'?'One download at a time. Try again in a moment.':'That file could not be saved here.')}}
 async function get(u){const r=await fetch(u);if(!r.ok)throw 0;return r.blob()}
@@ -33,15 +33,22 @@ function draw(){const z=SIZES[S.size],c=COLS[S.col];
  SIZES.forEach((_,i)=>$('z'+i).onclick=()=>{S.size=i;draw();$('z'+i).focus()});
  COLS.forEach((_,i)=>$('c'+i).onclick=()=>{S.col=i;draw();$('c'+i).focus()});
  $('fim').src=`fin${S.col}.webp`;$('fim').alt=`Cut-open sample: ${c[0].toLowerCase()} laminate over plywood layers`;
- $('sheet').innerHTML='<rect class="s" x="2" y="2" width="2436" height="1216"/>'+CUTS[S.size].map(([n,x,y,w,h])=>`<g><title>${n} ${NAMES[n]}</title><rect class="${n===1?'m':'p'}" x="${x}" y="${y}" width="${w}" height="${h}"/><text class="${n===1?'n':''}" x="${x+w/2}" y="${y+h/2+13}">${n===1?'1 Desktop':n===2?'2 Platform':n}</text></g>`).join('');
+ const up=innerWidth<=700,box=up?([n,x,y,w,h])=>[n,1220-y-h,x,h,w]:r=>r; // on phones the sheet stands on its end, so the numbers stay readable
+ $('sheet').setAttribute('viewBox',up?'0 0 1220 2440':'0 0 2440 1220');
+ $('sheet').innerHTML=`<rect class="s" x="2" y="2" width="${up?1216:2436}" height="${up?2436:1216}"/>`+CUTS[S.size].map(box).map(([n,x,y,w,h])=>`<g><title>${n} ${NAMES[n]}</title><rect class="${n===1?'m':'p'}" x="${x}" y="${y}" width="${w}" height="${h}"/><text class="${n===1?'n':''}" x="${x+w/2}" y="${y+h/2+(up?17:13)}">${n===1?'1 Desktop':n===2&&!up?'2 Platform':n}</text></g>`).join('');
  $('use').textContent=`28 pieces, ${z.use}% of the sheet, for a ${z.l} × ${z.d} mm desk. Numbers match the exploded view and the PDF.`;$('dr').textContent=z.dr;files();$('dt').textContent=`${z.l} × ${z.d} mm`;const m=document.querySelector('#sheet .m');m.style.fill=c[1];document.querySelector('#sheet .n').style.fill=S.col===1||S.col===3?'#161615':'#fff';m.style.stroke='var(--ink)';m.style.strokeWidth=3}
 $('copy').onclick=async()=>{const z=SIZES[S.size],t=`One-board height-adjustable desk\nSize: ${z.l} × ${z.d} mm\nColour: ${COLS[S.col][0]} laminate (Sunmica), 1 mm, plus a plain backing sheet\nBoard: one 8 × 4 ft sheet, 18 mm BWR ply (IS 303)\nIncludes: top, monitor platform, 2 drawers (inside ${z.dr})\nBuy separately: dual-motor steel frame, feet 600 mm or longer, 100 kg or more, anti-collision stop, button lock\nMeasure the frame before cutting the drawer parts.\nPlease quote for cutting, laminating, edge banding and assembly.`;
  try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into a message to your carpenter.'}catch(e){$('said').textContent=t}};
 const rest=()=>document.querySelectorAll('header,main>:not(#stage),footer');
-const fs=on=>{$('stage').classList.toggle('fs',on);document.documentElement.style.overflow=on?'hidden':'';rest().forEach(e=>e.inert=on);$('full').textContent=on?'Close':'Full screen'};
-$('full').onclick=async()=>{const on=!$('stage').classList.contains('fs');fs(on);try{if(on)await $('stage').requestFullscreen();else if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}};
+const fs=on=>{$('stage').classList.toggle('fs',on);document.documentElement.style.overflow=on?'hidden':'';rest().forEach(e=>e.inert=on);$('full').textContent=on?'Close':'Full screen';if(!on)$('live').classList.remove('on')};
+const phone=document.documentElement.classList.contains('phone');
+const open=async on=>{fs(on);try{if(on)await $('stage').requestFullscreen();else if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}};
+$('full').onclick=()=>open(!$('stage').classList.contains('fs'));
+// Phones: the 3D view loads only when asked for, and opens full screen, so the page scrolls freely
+$('go').onclick=e=>{if(!self.claude||!self.load3d)return;e.preventDefault();$('live').classList.add('on');open(true);self.load3d();$('full').focus()};
+let wasUp=innerWidth<=700;addEventListener('resize',()=>{const u=innerWidth<=700;if(u!==wasUp){wasUp=u;draw()}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)fs(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('stage').classList.contains('fs')){fs(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('full').focus()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('stage').classList.contains('fs')){fs(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$(phone?'go':'full').focus()}});
 const hot=self.claude&&self.claude.hot,start=s=>{if(s&&s.size!==undefined){S.size=s.size;S.col=s.col}draw()};
 if(hot&&hot.snapshot)hot.snapshot(()=>({size:S.size,col:S.col}));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
