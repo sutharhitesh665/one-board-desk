@@ -7,8 +7,8 @@ part "Lift columns, rails and brackets" {
   mass 17 kg
 
   param size: count = 1 in 0..3 "Size, set in the desk"
-  // Frames sold in India stretch from about 1000-1075 mm to 1700-1800 mm, so each desk size is within reach
-  let width = [1080 mm, 1380 mm, 1480 mm, 1680 mm][size]
+  // Frames sold in India stretch from about 1000-1075 mm to 1700-1800 mm, so each width is within reach
+  let width = [1160 mm, 1380 mm, 1480 mm, 1680 mm][size]
   let column_x = width / 2 - 83 mm
   // rough: makers publish no rail or bracket size. A frame sold for 600 mm deep tops has brackets under 600 mm. Measure the delivered frame, enter the sizes here, and see that the drawer cases still clear.
   param rail_y = 55 mm in 30..90 mm "Measure: rail from column centre"

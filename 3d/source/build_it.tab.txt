@@ -337,7 +337,7 @@
   },
   {
    "title": "Measure the delivered frame",
-   "note": "It must stretch to {lift_frame.width as length} over its side brackets. Many here stretch from about 1,050 to 1,700 mm or more.\nIts side brackets must be shorter than {tabletop.depth - 20 mm as length}.\nDo not cut drawer cases, drawers or slides until you have measured the delivered frame.\nIts front rail must sit at least 10 mm behind the drawer cases, which end {tabletop.drawer_set + case_hanger.depth as length} from the desk's front edge."
+   "note": "It must stretch to {lift_frame.width as length} over its side brackets.\nEach desk size has its own width: 1200 mm desk 1160 mm, 1500 mm desk 1380 mm, 1600 mm desk 1480 mm, 1800 mm desk 1680 mm. Ask the seller if the frame reaches yours.\nIts side brackets must be shorter than {tabletop.depth - 20 mm as length}.\nDo not cut drawer cases, drawers or slides until you have measured the delivered frame.\nIts front rail must sit at least 10 mm behind the drawer cases, which end {tabletop.drawer_set + case_hanger.depth as length} from the desk's front edge."
   },
   {
    "title": "Check the slides, wall and pinboard",
@@ -1617,7 +1617,7 @@
   },
   {
    "title": "Use it with care every day",
-   "note": "Lock the buttons after each move. If they only work while held, switch off at the wall socket when you leave the desk.\nDo not sit on the front edge.\nDo not lean on an open drawer or let a child hang on one: the desk could tip.\nNo charger inside a closed drawer: it can overheat.\nKeep drinks away from the cable holes."
+   "note": "Lock the buttons after each move. If they only work while held, switch off at the wall socket when you leave the desk.\nDo not sit on the front edge or on a corner.\nDo not lean on an open drawer or let a child hang on one: the desk could tip.\nNo charger inside a closed drawer: it can overheat.\nKeep drinks away from the cable holes."
   }
  ]
 }

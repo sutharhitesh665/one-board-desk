@@ -51,7 +51,7 @@ The number of carpenter days is an estimate. Screws, wood glue, sealer, power st
 - Test the anti-collision stop on a cardboard box.
 - Never skip the six pads. The top can sag without them.
 - Keep chargers out of closed drawers.
-- Do not sit on the edge or lean on an open drawer.
+- Do not sit on the edge or a corner, or lean on an open drawer.
 
 ## What is here
 

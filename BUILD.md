@@ -407,7 +407,7 @@ Tighten the frame screws again after a week.
 ### 25. Use it with care every day
 
 Lock the buttons after each move. If they only work while held, switch off at the wall socket when you leave the desk.  
-Do not sit on the front edge.  
+Do not sit on the front edge or on a corner.  
 Do not lean on an open drawer or let a child hang on one: the desk could tip.  
 No charger inside a closed drawer: it can overheat.  
 Keep drinks away from the cable holes.  
